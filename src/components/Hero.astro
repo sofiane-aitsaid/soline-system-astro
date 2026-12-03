@@ -1,12 +1,14 @@
 ---
-import Title from './Title.astro';
+import Words from './Words.astro';
 import { f, calUrl, sections } from '../lib/content';
 import { glyph } from '../lib/glyphs';
 const d = f('hero');
 // Cible de la flèche de défilement : la première section après le hero.
 const order = sections.filter((s) => s.visible && !['nav', 'hero', 'footer'].includes(s.id));
 const next = order[0]?.id ?? 'rdv';
-const title = [d.t1, d.hl ? `*${d.hl}*` : '', d.t2].filter(Boolean).join(' ');
+// Titre : une ligne par phrase (t1, hl, t2), même police et même couleur partout.
+const lines = [d.t1, d.hl, d.t2].map((t) => String(t ?? '').replaceAll('*', '').trim()).filter(Boolean);
+const starts = lines.map((_, k) => lines.slice(0, k).reduce((n, l) => n + l.split(/\s+/).length, 0));
 const tagline = d.badge || d.eyebrow;
 ---
 <section id="hero" class="hero">
@@ -20,7 +22,7 @@ const tagline = d.badge || d.eyebrow;
       </span>
     </div>
     {tagline && <p class="tagline" data-reveal style="--d:120ms"><i></i>{tagline}</p>}
-    <h1 data-words style="--d:150ms"><Title text={title} /></h1>
+    <h1 data-words style="--d:150ms">{lines.map((l, k) => <span class="line"><Words text={l} start={starts[k]} /></span>)}</h1>
     {d.sub && <p class="sub" data-reveal style="--d:500ms">{d.sub}</p>}
     <div class="ctas" data-reveal style="--d:650ms">
       {d.cta1 && <a class="btn btn-primary btn-lg" href={calUrl} target="_blank" rel="noopener">{d.cta1}<Fragment set:html={glyph('arrow', 16, 'class="arr"')} /></a>}
@@ -58,7 +60,7 @@ const tagline = d.badge || d.eyebrow;
   h1 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); max-width: 16ch; padding-bottom: 0.06em;
     background: linear-gradient(180deg, #FFFFFF 10%, rgb(213 230 229 / 0.62) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   h1 :global(.w > span) { background: inherit; -webkit-background-clip: text; background-clip: text; }
-  h1 :global(em) { -webkit-text-fill-color: var(--accent); }
+  h1 .line { display: block; }
   .sub { max-width: 38rem; font-size: 1.0625rem; line-height: 1.6; color: var(--soft); }
   .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
   .btn-lg { height: 52px; padding: 0 24px; font-size: 1rem; }
@@ -71,6 +73,7 @@ const tagline = d.badge || d.eyebrow;
     .hero { padding-bottom: 96px; }
     .ctas { width: 100%; }
     .tagline { text-wrap: balance; }
+    h1 { font-size: 2.2rem; }
     .tagline i { display: none; }
     .tile { width: 60px; height: 60px; border-radius: 15px; }
   }
