@@ -1,63 +1,57 @@
 ---
-import * as simpleIcons from 'simple-icons';
-import { f, ui } from '../lib/content';
+import Title from './Title.astro';
+import { f } from '../lib/content';
+import { toolIcon } from '../lib/icons';
 
 const d = f('outils');
 const items: string[] = (d.items ?? []).map((s: string) => s.trim()).filter(Boolean);
-
-// Icône générique pour les outils sans logo disponible (ex. Outlook).
-const MAIL = { path: 'M2 5h20v14H2zm2 2v.5l8 5.5 8-5.5V7zm16 3.2-8 5.4-8-5.4V17h16z', hex: '12161C' };
-const logosByName = ui.toolLogos as Record<string, string[]>;
-const iconFor = (slug: string) => {
-  if (slug === 'mail') return MAIL;
-  const key = 'si' + slug.charAt(0).toUpperCase() + slug.slice(1);
-  return (simpleIcons as Record<string, any>)[key] ?? null;
-};
-// Vitesse de défilement constante quel que soit le nombre d'outils (6 outils = 28 s).
-const duration = `${Math.max(28, Math.round(items.length * 4.7))}s`;
-const tools = items.map((name) => ({
-  name,
-  icons: (logosByName[name] ?? []).map(iconFor).filter(Boolean),
-}));
+const tools = items.map((name) => ({ name, icon: toolIcon(name) })).filter((t) => t.icon);
+// Trois rangées qui défilent en sens alternés ; chaque rangée est doublée pour boucler sans saut.
+const rows = [0, 1, 2].map((r) => tools.slice(r * 4).concat(tools.slice(0, r * 4)));
 ---
 {tools.length > 0 && (
-  <section id="outils" class="outils">
+  <section id="outils" class="section outils">
     <div class="container">
-      {d.label && <p class="label">{d.label}</p>}
-    </div>
-    <div class="marquee">
-      <div class="track" style={`--dur:${duration}`}>
-        {[0, 1].map((copy) => (
-          <ul aria-hidden={copy === 1 ? 'true' : undefined}>
-            {tools.map((t) => (
-              <li>
-                {t.icons.map((ic: any) => (
-                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill={`#${ic.hex}`}><path d={ic.path} /></svg>
+      <header class="shead">
+        {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+        {d.label && <h2 data-words><Title text={d.label} /></h2>}
+        {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
+      </header>
+      <div class="card wall" data-reveal>
+        {rows.map((row, r) => (
+          <div class:list={['track', { rev: r % 2 === 1 }]} style={`--s:${38 + r * 6}s`}>
+            {[0, 1].map((copy) => (
+              <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+                {row.map((t) => (
+                  <li title={t.name}>
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={t.icon!.path} /></svg>
+                    <span class="sr">{t.name}</span>
+                  </li>
                 ))}
-                <span>{t.name}</span>
-              </li>
+              </ul>
             ))}
-          </ul>
+          </div>
         ))}
       </div>
+      {d.quote && <p class="quote" data-reveal>“{d.quote}”</p>}
     </div>
   </section>
 )}
 
 <style>
-  .outils { background: var(--ink); color: #fff; padding: 22px 0 24px; border-bottom: 2px solid var(--ink); overflow: hidden; }
-  .label { margin: 0 0 14px; font-weight: 700; color: var(--pop); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
-  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .track { display: flex; width: max-content; animation: defile var(--dur, 28s) linear infinite; }
-  .marquee:hover .track { animation-play-state: paused; }
-  ul { list-style: none; display: flex; gap: 14px; margin: 0; padding: 4px 14px 8px 0; }
-  li { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 8px 18px 8px 12px; font-weight: 700; font-size: 0.95rem; box-shadow: 3px 3px 0 var(--pop); }
-  svg { flex: none; }
-  @keyframes defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee { -webkit-mask-image: none; mask-image: none; }
-    .track { width: auto; animation: none; padding: 0 24px; }
-    ul { flex-wrap: wrap; padding-right: 0; }
-    ul[aria-hidden] { display: none; }
-  }
+  .wall { max-width: 600px; margin: 0 auto; padding: 28px 0; display: grid; gap: 18px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .track { display: flex; width: max-content; animation: marquee var(--s) linear infinite; }
+  .track.rev { animation-direction: reverse; }
+  .wall:hover .track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  ul { list-style: none; margin: 0; padding: 0 9px; display: flex; gap: 18px; }
+  li { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--border);
+    background: linear-gradient(180deg, #121821, #0A0E14); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 24px -12px #000; transition: border-color 0.4s ease; }
+  li svg { fill: rgb(228 233 242 / 0.9); transition: fill 0.4s ease, transform 0.6s var(--ease); }
+  li:hover { border-color: rgb(0 247 255 / 0.4); }
+  li:hover svg { fill: var(--accent); transform: scale(1.1); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .quote { max-width: 820px; margin: 40px auto 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 </style>

@@ -23,7 +23,8 @@ Tout le texte du site est dans `src/content/`. Aucun composant ne contient de te
 
 ### site.json
 
-- `brand.accent` et `brand.pop` : les deux couleurs du site (appliquées partout).
+- `brand.accent` (champagne foncé, sur fond clair) et `brand.pop` (champagne clair, sur fond bleu nuit) : les deux couleurs d'accent du site. Le bleu nuit et l'ivoire sont dans `src/styles/global.css`.
+- Titres : un passage entre `*astérisques*` s'affiche en italique doré (ex. `"Vous gardez la main. *Toujours.*"`).
 - `sections` : une entrée par section. **L'ordre du tableau est l'ordre d'affichage.** Mettez `"visible": false` pour masquer une section (les liens de nav vers une section masquée disparaissent aussi).
 - Chaque section a ses textes dans `f`.
 
@@ -38,7 +39,9 @@ Règles d'affichage :
 - Logos de la barre défilante des outils : dans `ui.json > toolLogos`, chaque nom d'outil (identique à `outils.items`) est associé à un ou plusieurs logos [Simple Icons](https://simpleicons.org) (ex. `"Notion": ["notion"]`). `"mail"` affiche une icône d'enveloppe générique. Un outil sans logo s'affiche avec son nom seul.
 - `formules.plans[].items` : une ligne par avantage (séparées par `\n`).
 - `cas.cards[].tags` et `fondateur.stack` : séparés par `,` et `·`.
-- `formules.plans[].rec: true` : formule mise en avant (fond clair, ombre jaune).
+- `formules.plans[].rec: true` : formule mise en avant (fond bleu nuit, pastille `formules.recLabel`). `formules.cta` : libellé du bouton de chaque formule.
+- `chiffres.items` : la bande de chiffres (`value`, `unit`, `label`). Une valeur purement numérique s'anime en compteur.
+- `cas.emptyTag` : petite étiquette de la dernière carte « Votre entreprise ici ».
 - Liens : tous les boutons de rendez-vous pointent vers `rdv.cal`. Le bouton de l'audit pointe vers `#rdv`. Le bouton « Calculer mes heures perdues » du haut de page pointe vers `#audit`.
 - Navigation : le n-ième libellé de `nav.links` pointe vers le n-ième id de `ui.json > navTargets`.
 - Les champs `note` et `globalNote` sont des notes internes : ils ne s'affichent pas.
@@ -47,9 +50,14 @@ Règles d'affichage :
 
 Dans `legal.json`, chaque page a des `sections` avec un `title` et des `items` (un paragraphe chacun). Remplacez les passages `[entre crochets]` par les vraies informations (ils sont masqués sur le site en attendant). `{brand}`, `{email}` et `{phone}` sont remplacés automatiquement par les valeurs de `site.json`.
 
-## JavaScript côté client
+## Design et animations
 
-Le site n'utilise qu'un seul petit script (dans `Nav.astro`) : il repère la section visible pour allumer le nœud correspondant de la navigation et remplir la ligne jusqu'à lui. Sans JavaScript, la navigation reste entièrement fonctionnelle. La FAQ et le menu mobile utilisent `<details>` natif.
+- Thème sombre (fond nuit), accent cyan ; texte en Inter, mots mis en avant en Instrument Serif italique (polices auto-hébergées).
+- Défilement fluide avec [Lenis](https://lenis.darkroom.engineering) (`Layout.astro`).
+- Apparitions au défilement : attributs `data-reveal` (fondu + montée), `data-words` (titres mot par mot), `data-line` (filet qui se dessine), `data-count` (compteur). Le script est dans `Layout.astro`.
+- Barre de navigation transparente sur le hero, puis pleine ; elle se cache en descendant et revient en remontant (`Nav.astro`).
+- Cas d'usage : carrousel horizontal (glisser, flèches, clavier) dans `Cas.astro`.
+- Tout est désactivé si le visiteur a demandé à réduire les animations (`prefers-reduced-motion`). Sans JavaScript, tout le contenu reste visible ; la FAQ et le menu mobile utilisent `<details>` natif.
 
 ## Structure
 
@@ -57,15 +65,15 @@ Le site n'utilise qu'un seul petit script (dans `Nav.astro`) : il repère la sec
 src/
   content/      site.json, ui.json, legal.json
   components/   une section = un composant (Nav, Hero, Outils, Services, Cas,
-                Engagements, Formules, Methode, Fondateur, Audit, Faq, Rdv, Footer)
-                + Txt (surlignage des [champs]) + LegalPage
+                Engagements, Chiffres, Formules, Methode, Fondateur, Audit, Faq, Rdv, Footer)
+                + Txt (masque les [champs]) + Title/Words (titres animés) + LegalPage
   layouts/      Layout.astro (balises <head>, polices, couleurs)
   lib/          content.ts (lecture du JSON et règles d'affichage)
   pages/        index, mentions-legales, confidentialite
   styles/       global.css (couleurs, bordures, ombres, boutons, fonds)
 ```
 
-Les polices Bricolage Grotesque et Instrument Sans (Google Fonts) sont **auto-hébergées** via Fontsource : aucune requête vers les serveurs de Google, ce qui évite un transfert de données des visiteurs (RGPD).
+Les polices Inter et Instrument Serif (Google Fonts) sont **auto-hébergées** via Fontsource : aucune requête vers les serveurs de Google, ce qui évite un transfert de données des visiteurs (RGPD).
 
 ## Déployer sur Vercel
 

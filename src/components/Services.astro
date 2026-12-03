@@ -1,43 +1,164 @@
 ---
-import { f } from '../lib/content';
+import Title from './Title.astro';
+import { f, ui } from '../lib/content';
+import { toolIcon } from '../lib/icons';
 const d = f('services');
-const cards = d.cards ?? [];
-const sectors = (d.sectors ?? []).filter(Boolean);
+const cards = (d.cards ?? []).filter((c: any) => c.title);
+const v = f('hero').visual ?? {};
+const steps = (v.steps ?? []).filter((s: any) => s.title).slice(0, 4);
+// Logos affichés autour du moyeu (carte « Infrastructure »).
+const hub = (f('outils').items ?? []).map((n: string) => ({ n, i: toolIcon(n) })).filter((t: any) => t.i).slice(0, 8);
+// Un visuel par carte, dans l'ordre des cartes de site.json ; les cartes 1 et 3 prennent deux colonnes.
+const KINDS = ['hub', 'tasks', 'dash', 'chat'];
+const ORDER = [2, 1, 3, 4];
+const STEP_ICONS = [
+  '<path d="M6 7h12l-1 11H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/>',
+  '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  '<path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+];
+const bars = [38, 52, 44, 66, 58, 78, 70, 92];
 ---
 <section id="services" class="section">
   <div class="container">
-    <header class="head">
-      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
-      {d.title && <h2>{d.title}</h2>}
-      {d.intro && <p class="lead">{d.intro}</p>}
+    <header class="shead">
+      {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+      {d.title && <h2 data-words><Title text={d.title} /></h2>}
+      {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
     </header>
-    <div class="grid-3">
-      {cards.map((c: any, i: number) => (
-        <article class="card svc">
-          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{c.title}</h3>
-          <p>{c.text}</p>
-        </article>
-      ))}
+
+    <div class="bento">
+      {cards.map((c: any, i: number) => {
+        const kind = KINDS[i % KINDS.length];
+        return (
+          <article class:list={['card', 'svc', kind, { wide: i % 2 === 0 }]} data-reveal data-tilt="3" style={`--d:${(ORDER[i] ?? i) * 0.08}s;order:${ORDER[i] ?? i}`}>
+            <div class="vis" aria-hidden="true">
+              {kind === 'hub' && (
+                <div class="hubv">
+                  <span class="ring r1"></span><span class="ring r2"></span>
+                  <span class="core"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M18.5 3.5v3M17 5h3"/></svg></span>
+                  {hub.map((t: any, k: number) => (
+                    <span class="node" style={`--k:${k};--r:${k % 2 ? 165 : 98}px;--rm:${k % 2 ? 128 : 78}px`} title={t.n}><svg viewBox="0 0 24 24" width="18" height="18"><path d={t.i.path} /></svg></span>
+                  ))}
+                </div>
+              )}
+              {kind === 'tasks' && (
+                <ul class="tasks">
+                  {steps.map((s: any, k: number) => (
+                    <li style={`--k:${k}`}>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={STEP_ICONS[k % STEP_ICONS.length]} />
+                      <span>{s.title}</span>
+                      <svg class="ok" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {kind === 'dash' && (
+                <div class="dashv">
+                  <div class="win">
+                    <div class="win-bar"><i></i><i></i><i></i><span>{v.title}</span></div>
+                    <div class="win-body">
+                      <div class="chart">{bars.map((h, k) => <span style={`--h:${h}%;--k:${k}`}></span>)}</div>
+                      <div class="kpis">
+                        {v.kpiLabel && <div class="kpi"><small>{v.kpiLabel}</small><strong>{v.kpiValue}</strong></div>}
+                        {v.status && <div class="kpi"><small>{ui.mock.statusLabel}</small><strong class="live"><i></i>{v.status}</strong></div>}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {kind === 'chat' && (
+                <div class="chatv">
+                  {v.chatLabel && <span class="who"><i></i>{v.chatLabel}</span>}
+                  {v.chatQ && <p class="q">{v.chatQ}</p>}
+                  {v.chatA && <p class="a">{v.chatA}</p>}
+                  <span class="typing"><i></i><i></i><i></i></span>
+                </div>
+              )}
+            </div>
+            <div class="txt">
+              <h3>{c.title}</h3>
+              {c.text && <p>{c.text}</p>}
+            </div>
+          </article>
+        );
+      })}
     </div>
-    {d.extra && <p class="extra">{d.extra}</p>}
-    {sectors.length > 0 && (
-      <div class="for">
-        {d.forLabel && <p class="for-label">{d.forLabel}</p>}
-        <ul class="chips">{sectors.map((s: string) => <li>{s}</li>)}</ul>
-      </div>
-    )}
   </div>
 </section>
 
 <style>
-  .svc { padding: 28px; background: #fff; }
-  .svc:nth-child(2) { background: var(--pop); }
-  .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--ink); background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 800; margin-bottom: 18px; }
-  .svc h3 { font-size: 1.35rem; margin: 0 0 10px; }
-  .svc p { margin: 0; color: var(--muted); }
-  .svc:nth-child(2) p { color: var(--ink); }
-  .extra { margin: 32px 0 0; padding: 16px 20px; border: 2px dashed var(--ink); border-radius: var(--radius); color: var(--muted); }
-  .for { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-  .for-label { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .svc { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+  .svc.wide { grid-column: span 2; }
+  .vis { position: relative; height: 240px; overflow: hidden; border-bottom: 1px solid var(--border);
+    background: radial-gradient(60% 80% at 50% 50%, rgb(0 247 255 / 0.05), transparent 70%); }
+  .vis::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 70%, rgb(4 7 13 / 0.6)); }
+  .txt { display: grid; align-content: start; gap: 10px; padding: 24px 24px 28px; }
+  h3 { color: var(--accent); }
+  .txt p { color: var(--muted); font-size: 0.95rem; max-width: 36em; }
+
+  /* Moyeu : logos en orbite autour d'un noyau */
+  .hubv { position: absolute; inset: 0; display: grid; place-items: center; }
+  .ring { position: absolute; border-radius: 50%; border: 1px dashed rgb(216 231 242 / 0.16); }
+  .r1 { width: 196px; height: 196px; } .r2 { width: 330px; height: 330px; }
+  .core { position: relative; z-index: 1; width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%; color: var(--ink);
+    background: radial-gradient(circle at 50% 30%, #1B222C, #080B10); border: 1px solid rgb(255 255 255 / 0.12);
+    box-shadow: 0 0 0 10px rgb(255 255 255 / 0.02), 0 0 50px rgb(0 247 255 / 0.25); }
+  .node { --a: calc(var(--k) * 45deg + 20deg); --rr: var(--r);
+    position: absolute; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px;
+    background: #0E141C; border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transform: rotate(var(--a)) translateX(var(--rr)) rotate(calc(-1 * var(--a)));
+    animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--k) * -0.6s); }
+  .node svg { fill: rgb(228 233 242 / 0.85); transition: fill 0.4s ease; }
+  .svc:hover .node svg { fill: var(--accent); }
+  @keyframes bob { 50% { translate: 0 -6px; } }
+
+  /* Liste de tâches qui se cochent */
+  .tasks { list-style: none; margin: 0; padding: 32px 24px; display: grid; gap: 10px; }
+  .tasks li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0B1017; font-size: 0.85rem; color: rgb(228 233 242 / 0.8);
+    animation: task 8s var(--ease) infinite; animation-delay: calc(var(--k) * 2s); }
+  .tasks li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tasks .ok { color: var(--muted); }
+  @keyframes task { 0%, 20% { transform: translateX(-10px) scale(1.02); border-color: rgb(0 247 255 / 0.35); background: #0F1820; color: var(--ink); } 30%, 100% { transform: none; } }
+  .tasks li:nth-child(n + 3) { opacity: 0.7; }
+  .tasks li:nth-child(n + 4) { opacity: 0.45; }
+
+  /* Mini tableau de bord */
+  .dashv { position: absolute; inset: 28px 28px -20px; }
+  .win { height: 100%; border-radius: 12px; border: 1px solid var(--border); background: #0A0F15; overflow: hidden; box-shadow: 0 20px 50px -20px #000; }
+  .win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
+  .win-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+  .win-bar span { margin-left: 8px; }
+  .win-body { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 18px; height: calc(100% - 37px); }
+  .chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; border-bottom: 1px solid var(--border); }
+  .chart span { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(180deg, rgb(0 247 255 / 0.55), rgb(0 247 255 / 0.05)); transform-origin: bottom; }
+  .js .svc.is-in .chart span { animation: grow 1.4s var(--ease) both; animation-delay: calc(0.4s + var(--k) * 0.07s); }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .kpis { display: grid; align-content: start; gap: 12px; min-width: 150px; }
+  .kpi { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgb(255 255 255 / 0.02); }
+  .kpi small { display: block; font-size: 0.72rem; color: var(--muted); }
+  .kpi strong { font-size: 1.4rem; font-weight: 500; color: var(--ink); }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem !important; color: var(--accent) !important; }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+  /* Conversation avec l'assistant */
+  .chatv { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px; }
+  .who { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--muted); }
+  .who i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), #0A5560); }
+  .q, .a { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.45; }
+  .q { align-self: flex-end; background: rgb(255 255 255 / 0.06); border: 1px solid var(--border); color: var(--ink); border-bottom-right-radius: 4px; }
+  .a { align-self: flex-start; background: rgb(0 247 255 / 0.08); border: 1px solid rgb(0 247 255 / 0.25); color: var(--ink); border-bottom-left-radius: 4px; }
+  .typing { display: inline-flex; gap: 4px; padding: 10px 12px; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: dot 1.2s ease-in-out infinite; }
+  .typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes dot { 30% { transform: translateY(-4px); background: var(--accent); } }
+
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: 1fr; }
+    .svc.wide { grid-column: auto; }
+    .vis { height: 220px; }
+    .kpis { display: none; }
+  }
+  @media (max-width: 520px) { .r2 { width: 280px; height: 280px; } .node { --rr: var(--rm); width: 36px; height: 36px; } }
 </style>

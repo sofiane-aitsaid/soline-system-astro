@@ -7,18 +7,20 @@ import Services from '../components/Services.astro';
 import Cas from '../components/Cas.astro';
 import Engagements from '../components/Engagements.astro';
 import Formules from '../components/Formules.astro';
+import Chiffres from '../components/Chiffres.astro';
 import Methode from '../components/Methode.astro';
 import Fondateur from '../components/Fondateur.astro';
 import Audit from '../components/Audit.astro';
 import Faq from '../components/Faq.astro';
 import Rdv from '../components/Rdv.astro';
+import Comparaison from '../components/Comparaison.astro';
 import Footer from '../components/Footer.astro';
 import { brand, sections, f } from '../lib/content';
 
 // Un id de section = un composant. L'ordre et la visibilité viennent de site.json.
 const components: Record<string, any> = {
   hero: Hero, outils: Outils, services: Services, cas: Cas, engagements: Engagements,
-  formules: Formules, methode: Methode, fondateur: Fondateur, audit: Audit, faq: Faq, rdv: Rdv,
+  chiffres: Chiffres, formules: Formules, methode: Methode, fondateur: Fondateur, audit: Audit, faq: Faq, rdv: Rdv, comparaison: Comparaison,
 };
 const visible = sections.filter((s) => s.visible);
 const body = visible.filter((s) => components[s.id]);

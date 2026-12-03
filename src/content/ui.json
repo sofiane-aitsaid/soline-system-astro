@@ -3,11 +3,10 @@
   "todo": "[À compléter]",
   "navTargets": [
     "services",
-    "cas",
-    "formules",
     "methode",
-    "audit",
-    "faq"
+    "formules",
+    "faq",
+    "rdv"
   ],
   "menuLabel": "Menu",
   "homeLabel": "Accueil",
@@ -24,9 +23,29 @@
     }
   ],
   "toolLogos": {
-    "Gmail / Outlook": [
-      "gmail",
-      "mail"
+    "n8n": [
+      "n8n"
+    ],
+    "Make": [
+      "make"
+    ],
+    "Zapier": [
+      "zapier"
+    ],
+    "Claude": [
+      "claude"
+    ],
+    "Airtable": [
+      "airtable"
+    ],
+    "Notion": [
+      "notion"
+    ],
+    "Google Sheets": [
+      "googlesheets"
+    ],
+    "Gmail": [
+      "gmail"
     ],
     "Google Calendar": [
       "googlecalendar"
@@ -34,11 +53,40 @@
     "WhatsApp": [
       "whatsapp"
     ],
-    "Google Sheets": [
-      "googlesheets"
+    "Supabase": [
+      "supabase"
     ],
-    "Notion": [
-      "notion"
+    "Python": [
+      "python"
     ]
+  },
+  "scrollLabel": "Défiler",
+  "prevLabel": "Cas précédent",
+  "nextLabel": "Cas suivant",
+  "footerContact": "Contact",
+  "footerInfo": "Informations",
+  "footerNav": "Navigation",
+  "footerExpertises": "Expertises",
+  "mock": {
+    "search": "Processus à analyser…",
+    "searchBtn": "Analyser",
+    "priorities": [
+      "Impact élevé",
+      "Impact moyen",
+      "Impact élevé",
+      "À étudier"
+    ],
+    "arch": [
+      "CRM",
+      "Site",
+      "API",
+      "Base",
+      "Équipe"
+    ],
+    "codeFile": "deploy.ts",
+    "code1": "// Mise en production",
+    "code2": "// En ligne, sans interruption",
+    "trackTitle": "Suivi",
+    "statusLabel": "Statut"
   }
 }

@@ -20,6 +20,9 @@ export function fill(value: string | undefined): string {
   return (value ?? '').trim().replace(/\s*·$/, '');
 }
 
+/** Retire les *astérisques* (italique des titres) pour les balises <title> et meta. */
+export const plain = (text: string | undefined) => String(text ?? '').replaceAll('*', '');
+
 /** Découpe une chaîne en éléments non vides. */
 export const split = (value: string | undefined, sep: string | RegExp) =>
   (value ?? '').split(sep).map((s) => s.trim()).filter(Boolean);

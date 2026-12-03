@@ -1,0 +1,9 @@
+---
+// Titre animé mot par mot. Les passages entre *astérisques* s'affichent en italique doré.
+import Words from './Words.astro';
+const { text = '' } = Astro.props as { text?: string };
+const parts = String(text).split('*').map((t, k) => ({ t: t.trim(), em: k % 2 === 1 })).filter((p) => p.t);
+let n = 0;
+const segs = parts.map((p) => { const s = { ...p, start: n }; n += p.t.split(/\s+/).length; return s; });
+---
+{segs.map((s, k) => <Fragment><Words text={s.t} start={s.start} em={s.em} />{k < segs.length - 1 ? ' ' : ''}</Fragment>)}

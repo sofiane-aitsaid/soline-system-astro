@@ -1,21 +1,20 @@
 {
   "brand": {
-    "accent": "#2546E8",
+    "accent": "#00F7FF",
     "name": "Soline System",
-    "pop": "#FFD23F"
+    "pop": "#7CF9FF"
   },
   "globalNote": "",
   "sections": [
     {
       "f": {
-        "cta": "Réserver 30 min",
+        "cta": "Réserver un appel",
         "links": [
           "Services",
-          "Cas d'usage",
+          "Processus",
           "Formules",
-          "Méthode",
-          "Audit gratuit",
-          "FAQ"
+          "FAQ",
+          "Contact"
         ]
       },
       "id": "nav",
@@ -24,34 +23,44 @@
     },
     {
       "f": {
-        "badge": "Audit offert",
-        "cta1": "Prendre rendez-vous",
-        "cta2": "Comment se passe l'audit",
-        "eyebrow": "Automatisation IA · TPE & PME · ",
-        "flowTitle": "Demande de devis · il y a 2 min",
-        "hl": "Plus d'ambition.",
-        "reassure": "30 min · sans engagement",
-        "steps": [
-          {
-            "title": "Message reçu",
-            "text": "« Un devis pour ma salle de bain ? »"
-          },
-          {
-            "title": "Triée par l'IA",
-            "text": "Devis · prioritaire · nouveau client"
-          },
-          {
-            "title": "Fiche client créée",
-            "text": "Sans ressaisie"
-          },
-          {
-            "title": "Rendez-vous proposé jeudi 10 h",
-            "text": "Ajouté à l'agenda"
-          }
-        ],
-        "sub": "L'IA branchée sur vos outils : chaque demande reçoit une réponse, chaque rendez-vous se planifie, chaque relance part toute seule.",
-        "t1": "Moins d'opérations.",
-        "t2": ""
+        "eyebrow": "",
+        "t1": "Des systèmes digitaux pensés pour",
+        "hl": "votre entreprise",
+        "t2": "",
+        "sub": "Nous concevons et déployons l'**infrastructure**, les **automatisations** et les **outils** qui font tourner votre activité, avec l'**IA** quand elle crée de la valeur.",
+        "cta1": "Réserver un appel",
+        "cta2": "Découvrir nos services",
+        "reassure": "",
+        "steps": [],
+        "flowTitle": "",
+        "badge": "Infrastructures, automatisation et IA sur mesure",
+        "visual": {
+          "title": "Workflow · Nouvelle commande",
+          "status": "Actif",
+          "steps": [
+            {
+              "title": "Commande reçue",
+              "text": "Site e-commerce"
+            },
+            {
+              "title": "Fiche client mise à jour",
+              "text": "CRM"
+            },
+            {
+              "title": "Facture générée et envoyée",
+              "text": "Comptabilité"
+            },
+            {
+              "title": "Équipe notifiée",
+              "text": "Messagerie interne"
+            }
+          ],
+          "chatQ": "Où en est la commande de Martin ?",
+          "chatA": "Livrée hier à 14 h. Facture payée.",
+          "chatLabel": "Assistant IA",
+          "kpiLabel": "Saisie manuelle",
+          "kpiValue": "0"
+        }
       },
       "id": "hero",
       "note": "",
@@ -59,54 +68,274 @@
     },
     {
       "f": {
+        "eyebrow": "",
+        "title": "Soline System en chiffres",
         "items": [
-          "Gmail / Outlook",
+          {
+            "value": "30",
+            "unit": "min",
+            "label": "pour un premier diagnostic, offert"
+          },
+          {
+            "value": "100",
+            "unit": "%",
+            "label": "sur mesure, aucun modèle générique"
+          },
+          {
+            "value": "1",
+            "unit": "",
+            "label": "interlocuteur unique, du cadrage au suivi"
+          },
+          {
+            "value": "7",
+            "unit": "j/7",
+            "label": "vos systèmes tournent, même le dimanche"
+          }
+        ],
+        "badge": "Premier diagnostic offert",
+        "link": "Prendre rendez-vous"
+      },
+      "id": "chiffres",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "eyebrow": "Avantages",
+        "title": "Pourquoi travailler avec nous ?",
+        "items": [
+          {
+            "title": "Sur mesure",
+            "text": "Rien de générique : chaque système est conçu pour votre activité, vos outils et vos équipes."
+          },
+          {
+            "title": "Vous restez propriétaire",
+            "text": "Vos outils, vos données, votre code. Tout est documenté et vous est remis."
+          },
+          {
+            "title": "Pensé pour durer",
+            "text": "Fiabilité, sécurité et maintenance intégrées dès la conception, pas ajoutées après."
+          }
+        ],
+        "intro": "Des systèmes conçus, livrés et suivis par la même équipe."
+      },
+      "id": "engagements",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "eyebrow": "Services",
+        "title": "Des systèmes *plus intelligents*, construits pour vous",
+        "intro": "Chaque projet part de votre fonctionnement réel. Nous construisons ce qui manque et connectons ce qui existe.",
+        "cards": [
+          {
+            "title": "Infrastructure digitale",
+            "text": "Architecture, bases de données, hébergement et intégrations. Des fondations solides, pensées pour évoluer avec vous.",
+            "items": "Architecture et hébergement\nBases de données\nIntégrations et API\nSécurité et sauvegardes"
+          },
+          {
+            "title": "Automatisation des processus",
+            "text": "Saisie, relances, synchronisation entre logiciels, reporting : les tâches répétitives s'exécutent seules.",
+            "items": "Synchronisation entre logiciels\nRelances et notifications\nGénération de documents\nReporting automatique"
+          },
+          {
+            "title": "Outils sur mesure",
+            "text": "Interfaces internes, portails clients, tableaux de bord. Des outils dessinés autour de vos équipes.",
+            "items": "Portails clients\nOutils internes et back-offices\nTableaux de bord\nApplications web"
+          },
+          {
+            "title": "Intelligence artificielle appliquée",
+            "text": "Des assistants et traitements IA intégrés à vos flux, avec un humain dans la boucle quand il le faut.",
+            "items": "Assistants conversationnels\nTri et extraction de documents\nRecherche dans vos données\nAgents IA supervisés"
+          }
+        ],
+        "extra": "",
+        "forLabel": "",
+        "sectors": [],
+        "cta": "Parler de ce besoin"
+      },
+      "id": "services",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "eyebrow": "Processus",
+        "title": "Un processus simple, *de la vision à la production*",
+        "steps": [
+          {
+            "title": "Diagnostic",
+            "text": "Nous analysons vos processus et vos outils pour cibler ce qui crée le plus de valeur."
+          },
+          {
+            "title": "Conception",
+            "text": "Architecture et plan de déploiement, validés avec vous avant la moindre ligne de code."
+          },
+          {
+            "title": "Déploiement",
+            "text": "Nous construisons, testons et mettons en production sans interrompre votre activité."
+          },
+          {
+            "title": "Suivi",
+            "text": "Maintenance, évolutions et mesure des résultats dans la durée."
+          }
+        ],
+        "loopTitle": "Et on améliore en continu",
+        "loopText": "Chaque système est mesuré, ajusté et enrichi. Vous gagnez du temps dès la première mise en ligne, puis à chaque itération.",
+        "intro": "Quatre étapes claires, validées avec vous à chaque passage.",
+        "stepLabel": "Étape"
+      },
+      "id": "methode",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "label": "*Des intégrations fluides*",
+        "items": [
+          "n8n",
+          "Make",
+          "Zapier",
+          "Claude",
+          "Airtable",
+          "Notion",
+          "Google Sheets",
+          "Gmail",
           "Google Calendar",
           "WhatsApp",
-          "Google Sheets",
-          "Notion",
-          "Airtable",
-          "Votre CRM",
-          "Votre logiciel métier"
+          "Supabase",
+          "Python"
         ],
-        "label": "Branché sur vos outils"
+        "eyebrow": "Intégrations",
+        "intro": "Nous connectons les logiciels que vous utilisez déjà.",
+        "quote": "Vos outils actuels restent en place : nous les relions pour former un seul flux de travail, cohérent et automatisé."
       },
       "id": "outils",
       "note": "",
       "visible": true
     },
     {
+      "id": "comparaison",
+      "visible": true,
+      "note": "",
       "f": {
-        "cards": [
+        "eyebrow": "Notre différence",
+        "title": "Qu'est-ce qui nous différencie ?",
+        "intro": "Ce qui change quand votre système est conçu pour vous, et pas l'inverse.",
+        "othersLabel": "Autres",
+        "us": [
+          "Un système conçu pour votre activité",
+          "Vos outils existants connectés, pas remplacés",
+          "Code, accès et documentation remis",
+          "Un interlocuteur unique, du cadrage au suivi",
+          "Maintenance et évolutions prévues dès le départ"
+        ],
+        "others": [
+          "Des modèles génériques à adapter soi-même",
+          "Des logiciels à remplacer ou à empiler",
+          "Des outils fermés, difficiles à reprendre",
+          "Plusieurs prestataires à coordonner",
+          "Un projet livré, puis plus de suivi"
+        ]
+      }
+    },
+    {
+      "f": {
+        "eyebrow": "Formules",
+        "title": "Nos formules d'accompagnement",
+        "intro": "Chaque projet fait l'objet d'un devis précis, établi après un premier échange.",
+        "cta": "En parler",
+        "recLabel": "Recommandée",
+        "plans": [
           {
-            "title": "Chaque demande répondue en minutes",
-            "text": "E-mails, formulaires, WhatsApp : chaque message est répondu et trié, même le dimanche."
+            "name": "Projet",
+            "sub": "Un besoin précis, livré clé en main",
+            "items": "Diagnostic et cadrage\nConception et développement\nMise en production et documentation",
+            "limit": "",
+            "price": "",
+            "rec": false
           },
           {
-            "title": "Rendez-vous et devis sans aller-retour",
-            "text": "Créneaux proposés, rappels envoyés, devis préparés à partir de vos tarifs."
+            "name": "Système",
+            "sub": "Une infrastructure complète, de bout en bout",
+            "items": "Cartographie de vos processus\nPlusieurs systèmes connectés\nFormation de vos équipes\nSuivi à 30 jours",
+            "limit": "",
+            "price": "",
+            "rec": true
           },
           {
-            "title": "Relances et suivi au bon moment",
-            "text": "Devis sans réponse, factures impayées, demandes d'avis : relancés automatiquement."
+            "name": "Partenariat",
+            "sub": "Un accompagnement continu",
+            "items": "Évolutions chaque mois\nMaintenance et supervision\nInterlocuteur dédié et prioritaire",
+            "limit": "",
+            "price": "",
+            "rec": false
           }
-        ],
-        "extra": "Aussi : saisie de données, centralisation entre vos logiciels, assistant IA pour votre équipe, reporting.",
-        "eyebrow": "Ce qu'on automatise",
-        "forLabel": "Pour qui",
-        "intro": "",
-        "sectors": [
-          "Artisans & bâtiment",
-          "Garages",
-          "Agences immobilières & régies",
-          "Conciergeries & location courte durée",
-          "Cabinets & professions libérales",
-          "Commerces & restaurants",
-          "Entreprises de services"
-        ],
-        "title": "Les trois fuites de temps d'une petite entreprise"
+        ]
       },
-      "id": "services",
+      "id": "formules",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "eyebrow": "FAQ",
+        "title": "Vous avez des questions ?",
+        "items": [
+          {
+            "q": "À quelles entreprises vous adressez-vous ?",
+            "a": "TPE, PME, indépendants et équipes en croissance, quel que soit le secteur. Le point commun : des processus à structurer, connecter ou automatiser."
+          },
+          {
+            "q": "Faut-il changer nos logiciels actuels ?",
+            "a": "Non. Nous partons de l'existant et le connectons. Un outil n'est remplacé que s'il bloque réellement."
+          },
+          {
+            "q": "Combien coûte un projet ?",
+            "a": "Cela dépend du périmètre. Après un premier échange, vous recevez un devis précis, sans surprise."
+          },
+          {
+            "q": "Combien de temps faut-il ?",
+            "a": "De quelques jours pour une automatisation ciblée à quelques semaines pour un système complet."
+          },
+          {
+            "q": "Qui est propriétaire de ce qui est livré ?",
+            "a": "Vous. Code, accès et documentation vous sont remis."
+          },
+          {
+            "q": "Travaillez-vous à distance ?",
+            "a": "Oui, partout en France, et sur place quand le projet le demande."
+          }
+        ]
+      },
+      "id": "faq",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "cal": "https://cal.com/soline-system-wr2d9a/30min",
+        "cta": "Réserver un appel",
+        "text": "Réservez un premier échange de 30 minutes, offert.",
+        "title": "Un projet en tête ? *Construisons-le ensemble*",
+        "eyebrow": "",
+        "cta2": "Nous écrire",
+        "kicker": "N'hésitez pas à nous contacter"
+      },
+      "id": "rdv",
+      "note": "",
+      "visible": true
+    },
+    {
+      "f": {
+        "address": "",
+        "email": "soline.systems@gmail.com",
+        "phone": "+33 6 52 14 47 89",
+        "siret": "",
+        "tagline": "Infrastructures et systèmes digitaux sur mesure."
+      },
+      "id": "footer",
       "note": "",
       "visible": true
     },
@@ -152,93 +381,12 @@
         "disclaimer": "Exemples types, pas des références clients.",
         "emptyCard": "Votre entreprise ici",
         "eyebrow": "Cas d'usage",
-        "title": "Des systèmes types, adaptés à votre métier"
+        "title": "Des systèmes types, *adaptés à votre métier*",
+        "emptyTag": "Sur mesure"
       },
       "id": "cas",
       "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "eyebrow": "Nos engagements",
-        "items": [
-          {
-            "text": "On se branche sur l'existant. Tout est documenté.",
-            "title": "Vos outils restent les vôtres"
-          },
-          {
-            "text": "",
-            "title": "Données de vos clients protégées"
-          },
-          {
-            "text": "Si le gain ne couvre pas le prix, on vous le dit.",
-            "title": "Le gain chiffré avant de payer"
-          }
-        ],
-        "title": "Vous gardez la main. Toujours."
-      },
-      "id": "engagements",
-      "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "eyebrow": "Formules",
-        "intro": "Tarif communiqué après l'audit, selon le gain mesuré.",
-        "plans": [
-          {
-            "items": "Audit de vos tâches répétitives\nUne automatisation sur la fuite n°1\nCorrection sous 2 jours ouvrés",
-            "limit": "Pas d'assistant IA conversationnel.",
-            "name": "Démarrage",
-            "price": "",
-            "rec": false,
-            "sub": "1 automatisation · livrée en 1 semaine"
-          },
-          {
-            "items": "Demandes clients, rendez-vous et relances couverts\nCorrection sous 1 jour ouvré\nPoint de suivi à 30 jours",
-            "limit": "Pas de nouvelles automatisations après livraison.",
-            "name": "Croissance",
-            "price": "",
-            "rec": true,
-            "sub": "Jusqu'à 4 automatisations + interface · 2 à 3 semaines"
-          },
-          {
-            "items": "2 nouvelles automatisations par mois\nPriorité \nPlaces limitées pour tenir ce délai",
-            "limit": "Nombre de clients Premium plafonné.",
-            "name": "Premium",
-            "price": "",
-            "rec": false,
-            "sub": "Cartographie 2 jours · 4 à 6 semaines"
-          }
-        ],
-        "title": "Trois façons de commencer"
-      },
-      "id": "formules",
-      "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "eyebrow": "Méthode",
-        "steps": [
-          {
-            "title": "Audit (30 min)",
-            "text": "On chiffre les heures perdues."
-          },
-          {
-            "title": "Construction",
-            "text": "On construit sur vos outils, vous validez."
-          },
-          {
-            "title": "Suivi",
-            "text": "On surveille, on corrige, on mesure le gain."
-          }
-        ],
-        "title": "De l'appel à l'automatisation en ligne"
-      },
-      "id": "methode",
-      "note": "",
-      "visible": true
+      "visible": false
     },
     {
       "f": {
@@ -256,69 +404,11 @@
         "cta": "Réserver mon audit →",
         "eyebrow": "Audit offert · 30 minutes",
         "text": "On repère vos tâches répétitives et les deux premières à automatiser.",
-        "title": "Combien d'heures votre équipe perd-elle chaque semaine ?"
+        "title": "Combien d'heures votre équipe perd-elle *chaque semaine ?*"
       },
       "id": "audit",
       "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "eyebrow": "FAQ",
-        "items": [
-          {
-            "q": "Quels métiers accompagnez-vous ?",
-            "a": "Toute entreprise qui refait les mêmes tâches chaque semaine : artisans, garages, agences, conciergeries, cabinets, commerces."
-          },
-          {
-            "q": "Faut-il changer de logiciels ?",
-            "a": "Non. On se branche sur ce que vous utilisez déjà."
-          },
-          {
-            "q": "Mon logiciel métier est très spécifique, ça marche ?",
-            "a": "Souvent oui, via ses e-mails, ses exports ou son API. On le vérifie pendant l'audit, avant tout devis."
-          },
-          {
-            "q": "L'IA répond-elle à ma place ?",
-            "a": "Aux questions simples. Prix, litiges et imprévus remontent à un humain."
-          },
-          {
-            "q": "Combien de temps avant que ça tourne ?",
-            "a": "Une semaine pour une première automatisation."
-          },
-          {
-            "q": "Intervenez-vous hors de Lyon ?",
-            "a": "Oui, à distance partout en France."
-          }
-        ],
-        "title": "Vos questions, nos réponses"
-      },
-      "id": "faq",
-      "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "cal": "https://cal.com/soline-system-wr2d9a/30min",
-        "cta": "Choisir un créneau",
-        "text": "30 minutes, sans engagement.",
-        "title": "Parlons de votre activité"
-      },
-      "id": "rdv",
-      "note": "",
-      "visible": true
-    },
-    {
-      "f": {
-        "address": "",
-        "email": "soline.systems@gmail.com",
-        "phone": "+33 6 52 14 47 89",
-        "siret": "",
-        "tagline": "Automatisation IA pour TPE et PME."
-      },
-      "id": "footer",
-      "note": "",
-      "visible": true
+      "visible": false
     }
   ]
 }

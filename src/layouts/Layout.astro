@@ -1,8 +1,10 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
-import { brand, ui } from '../lib/content';
+import { brand, ui, plain } from '../lib/content';
 
 const { title, description = '' } = Astro.props as { title: string; description?: string };
 ---
@@ -11,12 +13,76 @@ const { title, description = '' } = Astro.props as { title: string; description?
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    <meta name="theme-color" content="#F3F4EF" />
+    <title>{plain(title)}</title>
+    {description && <meta name="description" content={plain(description)} />}
+    <meta name="theme-color" content="#04070D" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Active les animations ; si le script principal ne s'est pas chargé après 4 s, on affiche tout.
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__reveal) document.documentElement.classList.remove('js'); }, 4000);
+    </script>
   </head>
   <body style={`--accent:${brand.accent};--pop:${brand.pop}`}>
     <slot />
   </body>
 </html>
+
+<script>
+  import Lenis from 'lenis';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Défilement fluide (désactivé si l'utilisateur préfère réduire les animations).
+  if (!reduce) {
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.085, anchors: { offset: -72 } });
+    (window as any).__lenis = lenis;
+  }
+
+  // Apparitions au défilement : [data-reveal], [data-words], [data-line], [data-count].
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-words], [data-line], [data-count]');
+  const countUp = (el: HTMLElement) => {
+    const end = Number(el.dataset.count);
+    if (!Number.isFinite(end) || reduce) return;
+    const t0 = performance.now();
+    const dur = 1600;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 4))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      el.classList.add('is-in');
+      if (el.dataset.count !== undefined) countUp(el);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach((el) => io.observe(el));
+
+  // Inclinaison 3D des cartes au survol : [data-tilt] (souris uniquement).
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+      const max = Number(el.dataset.tilt) || 6;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform 0.25s ease-out';
+        el.style.transform = `perspective(1000px) rotateX(${-y * max}deg) rotateY(${x * max}deg) translateZ(0)`;
+        el.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+        el.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transition = 'transform 0.9s cubic-bezier(.16,1,.3,1)';
+        el.style.transform = '';
+        setTimeout(() => { if (!el.matches(':hover')) el.style.transition = ''; }, 950);
+      });
+    });
+  }
+  (window as any).__reveal = true;
+</script>

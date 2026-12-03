@@ -1,24 +1,33 @@
 ---
-import { f } from '../lib/content';
+import Title from './Title.astro';
+import { f, isVisible, calUrl } from '../lib/content';
 const d = f('audit');
+const href = isVisible('rdv') ? '#rdv' : calUrl;
 ---
-<section id="audit" class="section">
-  <div class="container">
-    <div class="card audit">
-      <div>
-        {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
-        {d.title && <h2>{d.title}</h2>}
-        {d.text && <p class="lead">{d.text}</p>}
-      </div>
-      {d.cta && <a class="btn btn-dark" href="#rdv">{d.cta}</a>}
+<section id="audit" class="section dark audit">
+  <svg class="orn" viewBox="0 0 600 600" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="0.8">
+      {[60, 110, 160, 210, 260, 290].map((r) => <circle cx="300" cy="300" r={r} />)}
+    </g>
+  </svg>
+  <div class="container grid">
+    <div>
+      {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+      {d.title && <h2 data-words><Title text={d.title} /></h2>}
+    </div>
+    <div class="side" data-reveal style="--d:.35s">
+      {d.text && <p class="lead">{d.text}</p>}
+      {d.cta && <a class="btn btn-light" href={href}>{d.cta.replace(/\s*→\s*$/, '')} <span class="arr">→</span></a>}
     </div>
   </div>
 </section>
 
 <style>
-  .audit { background: var(--pop); padding: 44px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
-  .audit .eyebrow { background: #fff; }
-  .audit h2 { margin: 14px 0 12px; max-width: 18em; }
-  .audit .lead { margin: 0; color: var(--ink); }
-  @media (max-width: 800px) { .audit { grid-template-columns: 1fr; padding: 26px; } }
+  .audit { overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #16202D 0%, #1C2838 100%); }
+  .orn { position: absolute; z-index: -1; width: min(760px, 90vw); right: -12%; top: 50%; translate: 0 -50%; color: rgb(217 196 160 / 0.14); animation: breathe 14s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.06) rotate(6deg); } }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
+  h2 { margin-top: 22px; font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .side { display: grid; gap: 36px; justify-items: start; padding-bottom: 8px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,12 @@
+---
+// Découpe un texte en mots masqués pour l'animation d'apparition des titres (attribut data-words sur le parent).
+// `em: true` affiche le texte en italique doré. `start` décale l'ordre d'apparition.
+const { text = '', start = 0, em = false } = Astro.props as { text?: string; start?: number; em?: boolean };
+// Apostrophe typographique (’) et espaces insécables avant ? ! : ; pour un rendu soigné.
+const words = String(text).replace(/'/g, '’').replace(/\s+([?!:;])/g, ' $1').trim().split(/\s+/).filter(Boolean);
+---
+{em ? (
+  <em>{words.map((w, i) => <Fragment><span class="w"><span style={`--i:${start + i}`}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</Fragment>)}</em>
+) : (
+  words.map((w, i) => <Fragment><span class="w"><span style={`--i:${start + i}`}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</Fragment>)
+)}

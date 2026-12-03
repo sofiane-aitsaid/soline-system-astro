@@ -1,33 +1,167 @@
 ---
-import { f } from '../lib/content';
+import Title from './Title.astro';
+import { f, ui } from '../lib/content';
+const m = ui.mock;
 const d = f('methode');
-const steps = d.steps ?? [];
+const steps = (d.steps ?? []).filter((s: any) => s.title);
+const label = d.stepLabel || 'Étape';
+const services = (f('services').cards ?? []).map((c: any) => c.title).filter(Boolean);
 ---
 <section id="methode" class="section">
   <div class="container">
-    <header class="head">
-      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
-      {d.title && <h2>{d.title}</h2>}
+    <header class="shead">
+      {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+      {d.title && <h2 data-words><Title text={d.title} /></h2>}
+      {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
     </header>
-    <ol class="grid-3 steps">
-      {steps.map((s: any, i: number) => (
-        <li class="card step">
-          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-        </li>
-      ))}
-    </ol>
+
+    {steps.length > 0 && (
+      <div class="card proc" data-reveal data-proc style={`--n:${steps.length}`}>
+        <div class="tabs" role="tablist">
+          {steps.map((_: any, i: number) => (
+            <button type="button" role="tab" class:list={['tab', { on: i === 0 }]} aria-selected={i === 0 ? 'true' : 'false'} data-tab={i}>
+              {label} {i + 1}<span class="bar"></span>
+            </button>
+          ))}
+        </div>
+        <div class="panels">
+          {steps.map((s: any, i: number) => (
+            <div class:list={['panel', { on: i === 0 }]} role="tabpanel" data-panel={i}>
+              <div class="pv" aria-hidden="true">
+                {i % 4 === 0 && (
+                  <div class="win diag">
+                    <div class="search"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>{m.search}</span><b>{m.searchBtn}</b></div>
+                    <ul>{services.map((t: string, k: number) => <li style={`--k:${k}`}><span>{t}</span><em>{m.priorities[k % m.priorities.length]}</em></li>)}</ul>
+                  </div>
+                )}
+                {i % 4 === 1 && (
+                  <svg class="arch" viewBox="0 0 360 220">
+                    <g class="links"><path d="M80 60 C 150 60, 150 110, 180 110"/><path d="M80 160 C 150 160, 150 110, 180 110"/><path d="M180 110 C 220 110, 230 50, 290 50"/><path d="M180 110 C 220 110, 230 170, 290 170"/></g>
+                    <g class="nodes">
+                      <rect x="20" y="40" width="80" height="40" rx="9"/><rect x="20" y="140" width="80" height="40" rx="9"/>
+                      <rect class="hub" x="150" y="85" width="60" height="50" rx="12"/>
+                      <rect x="260" y="30" width="80" height="40" rx="9"/><rect x="260" y="150" width="80" height="40" rx="9"/>
+                    </g>
+                    <g class="lbl">{[[60, 64], [60, 164], [180, 114], [300, 54], [300, 174]].map(([x, y], k) => <text x={x} y={y}>{m.arch[k]}</text>)}</g>
+                  </svg>
+                )}
+                {i % 4 === 2 && (
+                  <div class="win code">
+                    <div class="win-bar"><i></i><i></i><i></i><span>{m.codeFile}</span></div>
+                    <pre><code><span class="c">{m.code1}</span>
+<span class="k">const</span> flux = <span class="f">connect</span>(crm, facturation);
+<span class="k">await</span> flux.<span class="f">test</span>(<span class="s">'commande-type'</span>);
+<span class="k">await</span> flux.<span class="f">deploy</span>({'{'} monitoring: <span class="k">true</span> {'}'});
+<span class="c">{m.code2}</span></code></pre>
+                  </div>
+                )}
+                {i % 4 === 3 && (
+                  <div class="win track">
+                    <div class="win-bar"><i></i><i></i><i></i><span>{m.trackTitle}</span></div>
+                    <svg viewBox="0 0 300 140" preserveAspectRatio="none"><defs><linearGradient id="trk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>
+                      <path class="area" d="M0 120 L40 108 L80 112 L120 86 L160 90 L200 60 L240 52 L300 24 L300 140 L0 140Z" fill="url(#trk)"/>
+                      <path class="ln" d="M0 120 L40 108 L80 112 L120 86 L160 90 L200 60 L240 52 L300 24" fill="none" style="stroke:var(--accent)" stroke-width="2"/></svg>
+                  </div>
+                )}
+              </div>
+              <div class="pt">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{s.title}</h3>
+                {s.text && <p>{s.text}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {(d.loopTitle || d.loopText) && (
+      <p class="loop" data-reveal><strong>{d.loopTitle}</strong> {d.loopText}</p>
+    )}
   </div>
 </section>
 
 <style>
-  .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
-  .step { padding: 26px; background: #fff; position: relative; }
-  .n { font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; color: var(--accent); -webkit-text-stroke: 2px var(--ink); display: block; margin-bottom: 14px; }
-  .step h3 { font-size: 1.3rem; margin: 0 0 8px; }
-  .step p { margin: 0; color: var(--muted); }
-  @media (min-width: 901px) {
-    .step:not(:last-child)::after { content: '→'; position: absolute; left: 100%; width: 24px; text-align: center; top: 50%; transform: translateY(-50%); font-size: 1.6rem; font-weight: 800; z-index: 1; }
+  .proc { padding: 12px; }
+  .tabs { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; }
+  .tab { position: relative; overflow: hidden; padding: 14px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgb(255 255 255 / 0.02); color: var(--muted); font: inherit; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: color 0.4s ease, background-color 0.4s ease; }
+  .tab:hover { color: var(--ink); }
+  .tab.on { color: var(--ink); background: rgb(255 255 255 / 0.05); }
+  .bar { position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .tab.on .bar { animation: prog var(--dur, 6s) linear forwards; }
+  .proc.paused .tab.on .bar { animation-play-state: paused; }
+  @keyframes prog { to { transform: scaleX(1); } }
+
+  .panels { display: grid; }
+  .panel { grid-area: 1 / 1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px); opacity: 0; visibility: hidden; transform: translateY(10px); filter: blur(6px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), filter 0.6s var(--ease), visibility 0s 0.6s; }
+  .panel.on { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: 0s; }
+  .pv { position: relative; min-height: 260px; display: grid; place-items: center; }
+  .pt { display: grid; gap: 12px; }
+  .num { font-size: 0.85rem; color: var(--muted); }
+  .pt h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); color: var(--accent); }
+  .pt p { color: var(--muted); max-width: 30em; }
+
+  .win { width: 100%; max-width: 420px; border-radius: 12px; border: 1px solid var(--border); background: #0A0F15; overflow: hidden; box-shadow: 0 24px 60px -24px #000; }
+  .win-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--muted); }
+  .win-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / 0.12); }
+  .win-bar span { margin-left: 8px; }
+
+  .diag { padding: 14px; display: grid; gap: 12px; }
+  .search { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 9px; border: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+  .search span { flex: 1; }
+  .search b { padding: 5px 10px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 500; font-size: 0.75rem; }
+  .diag ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .diag li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.8rem; color: rgb(228 233 242 / 0.85); }
+  .diag em { font-style: normal; font-size: 0.72rem; color: var(--accent); }
+  .panel.on .diag li { animation: in 0.8s var(--ease) both; animation-delay: calc(0.15s + var(--k) * 0.1s); }
+  @keyframes in { from { opacity: 0; transform: translateX(-12px); } }
+
+  .arch { width: 100%; max-width: 420px; }
+  .arch .links path { fill: none; stroke: rgb(0 247 255 / 0.5); stroke-width: 1.2; stroke-dasharray: 4 5; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .arch .nodes rect { fill: #0E141C; stroke: rgb(216 231 242 / 0.14); }
+  .arch .nodes .hub { fill: #0F1A22; stroke: rgb(0 247 255 / 0.55); filter: drop-shadow(0 0 10px rgb(0 247 255 / 0.35)); }
+  .arch text { fill: rgb(228 233 242 / 0.85); font-size: 12px; text-anchor: middle; font-family: var(--font-body); }
+
+  .code pre { margin: 0; padding: 16px 18px; font: 0.78rem/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgb(228 233 242 / 0.85); white-space: pre-wrap; }
+  .code .c { color: rgb(213 230 229 / 0.45); } .code .k { color: #9AB4FF; } .code .f { color: var(--accent); } .code .s { color: #F5C88A; }
+
+  .track svg { display: block; width: 100%; height: 170px; }
+  .track .ln { stroke-dasharray: 420; stroke-dashoffset: 420; }
+  .panel.on .track .ln { animation: draw 1.8s var(--ease-io) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  .loop { max-width: 760px; margin: 40px auto 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  .loop strong { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: 1fr; }
+    .pv { min-height: 220px; }
+    .tab { font-size: 0.68rem; letter-spacing: 0.02em; padding: 12px 4px; }
   }
 </style>
+
+<script>
+  // Onglets d'étapes : défilent seuls toutes les 6 s, s'arrêtent au survol, changent au clic.
+  document.querySelectorAll<HTMLElement>('[data-proc]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const DUR = 6000;
+    root.style.setProperty('--dur', `${DUR}ms`);
+    let cur = 0, timer = 0, paused = false;
+    const show = (i: number) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === cur); t.setAttribute('aria-selected', String(k === cur)); });
+      panels.forEach((p, k) => p.classList.toggle('on', k === cur));
+      // Relance l'animation de la barre de progression.
+      const bar = tabs[cur].querySelector<HTMLElement>('.bar');
+      if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (!paused) timer = window.setTimeout(() => show(cur + 1), DUR); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    root.addEventListener('pointerenter', () => { paused = true; root.classList.add('paused'); clearTimeout(timer); });
+    root.addEventListener('pointerleave', () => { paused = false; root.classList.remove('paused'); show(cur); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) schedule(); else clearTimeout(timer); }, { threshold: 0.3 }).observe(root);
+  });
+</script>

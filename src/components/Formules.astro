@@ -1,25 +1,40 @@
 ---
+import Title from './Title.astro';
 import Txt from './Txt.astro';
-import { f, split } from '../lib/content';
+import { f, fill, split, calUrl } from '../lib/content';
 const d = f('formules');
-const plans = d.plans ?? [];
+const plans = (d.plans ?? []).filter((p: any) => p.name);
+// Paire de pictogrammes en haut de chaque carte.
+const ICONS = [
+  ['<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'],
+  ['<path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="8" cy="17" r="1.6"/>', '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'],
+  ['<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01"/>', '<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/>'],
+];
 ---
-<section id="formules" class="section dark">
+<section id="formules" class="section">
   <div class="container">
-    <header class="head">
-      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
-      {d.title && <h2>{d.title}</h2>}
-      {d.intro && <p class="lead">{d.intro}</p>}
+    <header class="shead">
+      {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+      {d.title && <h2 data-words><Title text={d.title} /></h2>}
+      {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
     </header>
-    <div class="grid-3 plans">
-      {plans.map((p: any) => (
-        <article class:list={['plan', { rec: p.rec }]}>
-          {p.rec && <span class="star" aria-hidden="true">★</span>}
+    <div class="plans" style={`--n:${plans.length}`}>
+      {plans.map((p: any, i: number) => (
+        <article class:list={['card', 'plan', { rec: p.rec }]} data-reveal data-tilt="4" style={`--d:${i * 0.1}s`}>
+          {p.rec && d.recLabel && <span class="rec-label">{d.recLabel}</span>}
+          <div class="tile icons" aria-hidden="true">
+            <span class="pair">
+              {ICONS[i % ICONS.length].map((ic) => <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ic} />)}
+            </span>
+          </div>
           <h3>{p.name}</h3>
-          {p.sub && <p class="psub">{p.sub}</p>}
-          {p.price?.trim() && <p class="price">{p.price}</p>}
-          <ul class="items">{split(p.items, '\n').map((it) => <li><Txt text={it} /></li>)}</ul>
-          {p.limit && <p class="limit">{p.limit}</p>}
+          {p.sub && <p class="sub">{p.sub}</p>}
+          {fill(p.price) && <p class="price"><Txt text={fill(p.price)} /></p>}
+          <ul>
+            {split(p.items, '\n').map((it) => <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{it}</li>)}
+          </ul>
+          {fill(p.limit) && <p class="limit"><Txt text={fill(p.limit)} /></p>}
+          {d.cta && <a class:list={['btn', p.rec ? 'btn-primary' : 'btn-ghost']} href={calUrl} target="_blank" rel="noopener">{d.cta} <span class="arr">↗</span></a>}
         </article>
       ))}
     </div>
@@ -27,30 +42,22 @@ const plans = d.plans ?? [];
 </section>
 
 <style>
-  .dark { background: var(--ink); color: #fff; }
-  .dark .lead { color: rgb(255 255 255 / 0.75); }
-  .dark .eyebrow { color: var(--ink); }
-  .plans { align-items: stretch; }
-  .plan { position: relative; padding: 28px; border: 2px solid rgb(255 255 255 / 0.85); border-radius: var(--radius); display: flex; flex-direction: column; }
-  .plan.rec { background: var(--bg); color: var(--ink); border-color: var(--ink); box-shadow: 6px 6px 0 var(--pop); }
-  .star { position: absolute; top: -18px; right: 20px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--pop); color: var(--ink); border: 2px solid var(--ink); font-size: 1.1rem; transform: rotate(10deg); }
-  .plan h3 { font-size: 1.6rem; margin: 0 0 6px; }
-  .psub { margin: 0 0 16px; font-weight: 600; color: rgb(255 255 255 / 0.75); }
-  .rec .psub { color: var(--muted); }
-  .price { font-family: var(--font-display); font-weight: 800; font-size: 2rem; margin: 0 0 16px; }
-  .items { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
-  .items li { position: relative; padding-left: 28px; }
-  .items li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; background: var(--pop); color: var(--ink); }
-  /* Survol : la carte se soulève, s'incline légèrement et son ombre jaune grandit. */
-  .plan { transition: transform 0.25s cubic-bezier(.2,.8,.3,1.4), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }
-  .plan .star { transition: transform 0.35s cubic-bezier(.2,.8,.3,1.6); }
-  .plan .items li::before { transition: transform 0.25s ease; }
-  .plan:hover { transform: translate(-4px, -8px) rotate(-0.6deg); border-color: var(--pop); box-shadow: 10px 12px 0 var(--pop); background-color: rgb(255 255 255 / 0.04); }
-  .plan.rec:hover { border-color: var(--ink); background-color: #fff; box-shadow: 12px 14px 0 var(--pop); }
-  .plan:hover .star { transform: rotate(-12deg) scale(1.2); }
-  .plan:hover .items li::before { transform: scale(1.15) rotate(-6deg); }
-  @media (prefers-reduced-motion: reduce) {
-    .plan:hover, .plan:hover .star, .plan:hover .items li::before { transform: none; }
-  }
-  .limit { margin: auto 0 0; padding-top: 16px; border-top: 1px dashed currentColor; font-size: 0.9rem; opacity: 0.8; }
+  .plans { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px 28px; }
+  .icons { height: 150px; display: grid; place-items: center; margin-bottom: 12px; }
+  .pair { display: inline-flex; gap: 0; border-radius: 10px; border: 1px solid var(--border); background: #11161E; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
+  .pair svg { box-sizing: content-box; padding: 10px 12px; color: rgb(228 233 242 / 0.85); transition: color 0.4s ease; }
+  .pair svg + svg { border-left: 1px solid var(--border); }
+  .plan:hover .pair svg { color: var(--accent); }
+  h3 { color: var(--accent); font-size: 1.4rem; }
+  .sub { color: var(--muted); font-size: 0.95rem; }
+  .price { font-size: 1.6rem; font-weight: 500; color: var(--ink); }
+  ul { list-style: none; margin: 8px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); display: grid; gap: 12px; flex: 1; align-content: start; }
+  li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: rgb(228 233 242 / 0.85); }
+  li svg { flex: none; margin-top: 4px; color: var(--accent); }
+  .limit { font-size: 0.82rem; color: var(--muted); }
+  .btn { margin-top: 16px; align-self: stretch; }
+  .rec { border-color: rgb(0 247 255 / 0.28); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 40px 90px -40px rgb(0 247 255 / 0.35); }
+  .rec-label { position: absolute; top: 16px; right: 16px; z-index: 1; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; color: var(--accent); border: 1px solid rgb(0 247 255 / 0.3); background: rgb(0 247 255 / 0.06); }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
 </style>

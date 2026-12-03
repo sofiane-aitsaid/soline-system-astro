@@ -1,44 +1,146 @@
 ---
-import { f, calUrl } from '../lib/content';
+import Title from './Title.astro';
+import { f, calUrl, ui, plain } from '../lib/content';
 const d = f('cas');
 const cards = d.cards ?? [];
 const tags = (s: string) => (s ?? '').split(',').map((t) => t.trim()).filter(Boolean);
+const total = cards.length + (d.emptyCard ? 1 : 0);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<section id="cas" class="section bg-grid">
+<section id="cas" class="section dark cas">
   <div class="container">
-    <header class="head">
-      {d.eyebrow && <p class="eyebrow">{d.eyebrow}</p>}
-      {d.title && <h2>{d.title}</h2>}
+    <header class="top">
+      <div>
+        {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
+        {d.title && <h2 data-words><Title text={d.title} /></h2>}
+      </div>
+      <div class="arrows" data-reveal style="--d:.2s">
+        <button class="arrow" type="button" data-dir="-1" aria-label={ui.prevLabel}><span aria-hidden="true">←</span></button>
+        <button class="arrow" type="button" data-dir="1" aria-label={ui.nextLabel}><span aria-hidden="true">→</span></button>
+      </div>
     </header>
-    <div class="grid-4">
-      {cards.map((c: any) => (
-        <article class="card case">
-          <ul class="tags">{tags(c.tags).map((t) => <li>{t}</li>)}</ul>
+  </div>
+
+  <div class="rail" data-rail tabindex="0" aria-label={plain(d.title)} data-reveal="fade" style="--d:.15s">
+    {cards.map((c: any, i: number) => {
+      const t = tags(c.tags);
+      return (
+        <article class="case">
+          <div class="case-top">
+            <span class="tag">{t.join(' · ')}</span>
+            <span class="idx">{pad(i + 1)} / {pad(total)}</span>
+          </div>
           <h3>{c.title}</h3>
           <p>{c.text}</p>
         </article>
-      ))}
-      {d.emptyCard && (
-        <a class="card case empty" href={calUrl} target="_blank" rel="noopener">
-          <span class="plus" aria-hidden="true">+</span>
-          <h3>{d.emptyCard}</h3>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      )}
-    </div>
+      );
+    })}
+    {d.emptyCard && (
+      <a class="case empty" href={calUrl} target="_blank" rel="noopener">
+        <div class="case-top"><span class="tag">{d.emptyTag}</span><span class="idx">{pad(total)} / {pad(total)}</span></div>
+        <h3><em>{d.emptyCard}</em></h3>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+
+  <div class="container foot">
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
     {d.disclaimer && <p class="disclaimer">{d.disclaimer}</p>}
   </div>
 </section>
 
 <style>
-  .case { padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
-  .case h3 { font-size: 1.2rem; margin: 6px 0 0; }
-  .case p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags li { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bg); }
-  .empty { border-style: dashed; background: transparent; box-shadow: none; color: var(--ink); text-decoration: none; justify-content: center; align-items: flex-start; transition: background 0.15s, box-shadow 0.15s, transform 0.15s; }
-  .empty:hover { background: var(--pop); box-shadow: var(--shadow); border-style: solid; }
-  .plus { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; font-size: 1.6rem; font-weight: 700; background: #fff; }
-  .arrow { font-size: 1.5rem; font-weight: 700; margin-top: auto; }
-  .disclaimer { margin: 28px 0 0; font-size: 0.9rem; color: var(--muted); background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 12px 16px; display: inline-block; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: clamp(48px, 6vw, 80px); }
+  .top h2 { margin-top: 22px; max-width: 14em; }
+  .arrows { display: flex; gap: 12px; flex: none; }
+  .arrow { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-light); background: transparent; color: var(--bg); font-size: 1.1rem; cursor: pointer; transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease); }
+  .arrow:hover { background: var(--bg); color: var(--navy); border-color: var(--bg); }
+  .arrow:disabled { opacity: 0.3; pointer-events: none; }
+
+  .rail {
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(290px, 30vw, 420px); gap: 20px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 4px max(var(--gutter), calc((100vw - 1320px) / 2 + var(--gutter)));
+    scroll-padding-inline: max(var(--gutter), calc((100vw - 1320px) / 2 + var(--gutter)));
+    cursor: grab; outline: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .rail.dragging .case { pointer-events: none; }
+
+  .case { scroll-snap-align: start; min-height: 380px; display: flex; flex-direction: column; gap: 18px; padding: 32px 32px 36px; border: 1px solid var(--line-light); border-radius: var(--radius); background: rgb(244 241 234 / 0.025); color: inherit; text-decoration: none; transition: background-color 0.7s var(--ease), border-color 0.7s var(--ease), transform 0.9s var(--ease); }
+  .case:hover { background: rgb(244 241 234 / 0.06); border-color: rgb(217 196 160 / 0.45); transform: translateY(-6px); }
+  .case-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: auto; padding-bottom: 72px; }
+  .tag { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pop); }
+  .idx { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--muted-light); font-variant-numeric: tabular-nums; }
+  .case h3 { font-size: clamp(1.8rem, 2.4vw, 2.3rem); }
+  .case p { color: var(--muted-light); }
+  .empty { border-style: dashed; }
+  .empty h3 em { color: var(--pop); }
+  .go { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-light); font-size: 1.2rem; transition: background-color 0.6s var(--ease), color 0.6s var(--ease), transform 0.6s var(--ease); }
+  .empty:hover .go { background: var(--pop); color: var(--navy); border-color: var(--pop); transform: translateX(6px); }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 48px; }
+  .progress { flex: 1; max-width: 420px; height: 1px; background: var(--line-light); position: relative; overflow: hidden; }
+  .progress span { position: absolute; inset: 0; background: var(--pop); transform-origin: left; transform: scaleX(var(--p, 0.15)); transition: transform 0.4s var(--ease); }
+  .disclaimer { font-size: 0.82rem; color: var(--muted-light); }
+  @media (max-width: 700px) {
+    .top { flex-direction: column; align-items: flex-start; }
+    .arrows { display: none; }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .progress { width: 100%; }
+    .case { min-height: 340px; padding: 26px; }
+  }
 </style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.cas .arrow')];
+  if (rail) {
+    const step = () => (rail.querySelector<HTMLElement>('.case')?.offsetWidth ?? 320) + 20;
+    const sync = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const p = max > 0 ? rail.scrollLeft / max : 1;
+      bar?.style.setProperty('--p', String(0.15 + p * 0.85));
+      btns[0].disabled = rail.scrollLeft < 4;
+      btns[1].disabled = rail.scrollLeft > max - 4;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' })));
+    rail.addEventListener('scroll', sync, { passive: true });
+    rail.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { rail.scrollBy({ left: step(), behavior: 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -step(), behavior: 'smooth' }); e.preventDefault(); }
+    });
+    // Glisser à la souris, avec inertie.
+    let down = false, moved = false, startX = 0, startLeft = 0, lastX = 0, vel = 0, raf = 0;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = lastX = e.clientX; startLeft = rail.scrollLeft; vel = 0;
+      cancelAnimationFrame(raf);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; rail.classList.add('dragging'); }
+      if (moved) { rail.scrollLeft = startLeft - dx; vel = e.clientX - lastX; lastX = e.clientX; }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      const glide = () => {
+        vel *= 0.94;
+        rail.scrollLeft -= vel;
+        if (Math.abs(vel) > 0.4) raf = requestAnimationFrame(glide);
+        else rail.classList.remove('dragging');
+      };
+      raf = requestAnimationFrame(glide);
+    });
+    rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    // Lenis ne doit pas intercepter le défilement horizontal du rail.
+    rail.setAttribute('data-lenis-prevent-horizontal', '');
+    sync();
+  }
+</script>
