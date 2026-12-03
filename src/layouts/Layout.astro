@@ -16,7 +16,7 @@ const { title, description = '' } = Astro.props as { title: string; description?
     <title>{plain(title)}</title>
     {description && <meta name="description" content={plain(description)} />}
     <meta name="theme-color" content="#04070D" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <script is:inline>
       // Active les animations ; si le script principal ne s'est pas chargé après 4 s, on affiche tout.
       document.documentElement.classList.add('js');
