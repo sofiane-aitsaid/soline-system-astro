@@ -1,82 +1,150 @@
 ---
-import Words from './Words.astro';
+import Title from './Title.astro';
 import { f, calUrl, sections } from '../lib/content';
+import { glyph } from '../lib/glyphs';
 const d = f('hero');
-// Cible du bouton secondaire : la section Services si elle est visible.
+// Cible de la flèche de défilement : la première section après le hero.
 const order = sections.filter((s) => s.visible && !['nav', 'hero', 'footer'].includes(s.id));
-const next = order.find((s) => s.id === 'services')?.id ?? order[0]?.id ?? 'rdv';
-const n1 = String(d.t1 ?? '').trim().split(/\s+/).filter(Boolean).length;
-const nHl = String(d.hl ?? '').trim().split(/\s+/).filter(Boolean).length;
-// **mot** en gras dans le sous-titre.
-const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const subHtml = esc(String(d.sub ?? '').replace(/'/g, '’')).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const next = order[0]?.id ?? 'rdv';
+const title = [d.t1, d.hl ? `*${d.hl}*` : '', d.t2].filter(Boolean).join(' ');
+const tagline = d.badge || d.eyebrow;
 ---
 <section id="hero" class="hero">
-  <div class="bg" aria-hidden="true">
-    <div class="scene3d" data-scene3d></div>
-    <div class="grid-floor"></div>
-    <div class="vignette"></div>
-  </div>
-  <div class="container copy">
-    <div class="mark" data-reveal style="--d:.05s" aria-hidden="true">
-      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" /><circle cx="16" cy="16" r="6" /><circle class="dot" cx="16" cy="5" r="2.2" /></svg>
+  <canvas class="blocks" data-blocks aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <div class="container inner">
+    <div class="mark" data-reveal aria-hidden="true">
+      <span class="tile">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" /><circle cx="16" cy="16" r="4.5" /><circle class="dot" cx="16" cy="6" r="2.4" /></svg>
+      </span>
     </div>
-    {d.badge && <p class="badge" data-reveal style="--d:.15s">{d.badge}</p>}
-    <h1 data-words style="--d:.2s">
-      <Words text={d.t1} />
-      {d.hl && <Fragment> <Words text={d.hl} start={n1} em /></Fragment>}
-      {d.t2 && <Fragment> <Words text={d.t2} start={n1 + nHl} /></Fragment>}
-    </h1>
-    {d.sub && <p class="sub" data-reveal style="--d:.55s" set:html={subHtml} />}
-    <div class="ctas" data-reveal style="--d:.7s">
-      {d.cta1 && <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener">{d.cta1} <span class="arr">↗</span></a>}
-      {d.cta2 && <a class="btn btn-ghost" href={`#${next}`}>{d.cta2}</a>}
+    {tagline && <p class="tagline" data-reveal style="--d:120ms"><i></i>{tagline}</p>}
+    <h1 data-words style="--d:150ms"><Title text={title} /></h1>
+    {d.sub && <p class="sub" data-reveal style="--d:500ms">{d.sub}</p>}
+    <div class="ctas" data-reveal style="--d:650ms">
+      {d.cta1 && <a class="btn btn-primary btn-lg" href={calUrl} target="_blank" rel="noopener">{d.cta1}<Fragment set:html={glyph('arrow', 16, 'class="arr"')} /></a>}
+      {d.cta2 && <a class="btn btn-ghost btn-lg" href="#services">{d.cta2}</a>}
     </div>
-    {d.reassure && <p class="reassure" data-reveal style="--d:.85s">{d.reassure}</p>}
   </div>
+
+  <a class="down" href={`#${next}`} aria-label="Défiler"><Fragment set:html={glyph('chevron', 20)} /></a>
 </section>
 
 <style>
   .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; display: grid; align-items: center; padding: calc(var(--nav-h) + 56px) 0 120px; }
-  .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .bg::before { content: ''; position: absolute; inset: 0; background:
-      radial-gradient(60% 50% at 50% 0%, rgb(0 247 255 / 0.07), transparent 70%),
-      radial-gradient(40% 30% at 50% 100%, rgb(124 249 255 / 0.05), transparent 70%); }
-  .scene3d { position: absolute; inset: 0; opacity: 0; transition: opacity 2s var(--ease); }
-  .scene3d:global(.ready) { opacity: 0.55; }
-  .scene3d :global(canvas) { width: 100% !important; height: 100% !important; display: block; }
-  /* Sol en perspective */
-  .grid-floor { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; transform: perspective(600px) rotateX(62deg); transform-origin: bottom;
-    background-image: linear-gradient(rgb(216 231 242 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(216 231 242 / 0.07) 1px, transparent 1px);
-    background-size: 64px 64px; -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%); mask-image: linear-gradient(to top, #000 10%, transparent 85%); }
-  .vignette { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 45%, transparent 30%, var(--bg) 100%), linear-gradient(to bottom, transparent 70%, var(--bg)); }
+  .blocks { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  /* Voile : assombrit le centre pour la lisibilité, fond vers la page en bas */
+  .veil { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(55% 45% at 50% 45%, rgb(4 7 13 / 0.85), rgb(4 7 13 / 0.35) 70%, transparent),
+      linear-gradient(180deg, rgb(4 7 13 / 0.6) 0%, transparent 25%, transparent 70%, var(--bg) 100%); }
 
-  .copy { display: grid; justify-items: center; text-align: center; gap: 22px; }
-  .mark { width: 88px; height: 88px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 22px; border: 1px solid rgb(255 255 255 / 0.1);
-    background: linear-gradient(180deg, #161C25, #070A10); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 18px 40px -8px rgb(0 247 255 / 0.35), 0 0 0 8px rgb(255 255 255 / 0.02); }
-  .mark svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.3; overflow: visible; }
-  .mark .dot { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 5px var(--accent)); transform-origin: 16px 16px; animation: orbit 9s linear infinite; }
-  @keyframes orbit { to { transform: rotate(360deg); } }
+  .inner { display: grid; justify-items: center; text-align: center; gap: 22px; }
 
-  h1 { font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.06; letter-spacing: -0.03em; max-width: 15ch; }
-  /* Dégradé blanc → gris sur chaque mot (les mots sont animés séparément) */
-  h1 :global(.w > span) { background: linear-gradient(180deg, #FFFFFF 25%, #8E99A8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.08em; }
-  h1 :global(em .w > span) { background: none; -webkit-text-fill-color: var(--accent); text-shadow: 0 0 40px rgb(0 247 255 / 0.35); padding-right: 0.05em; }
-  .sub { max-width: 38em; font-size: clamp(1rem, 1.2vw, 1.1rem); color: rgb(213 230 229 / 0.78); }
-  .sub :global(strong) { color: var(--ink); font-weight: 500; }
-  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
-  .reassure { font-size: 0.85rem; color: var(--muted); }
+  /* Logo en tuile, halo bleu dessous */
+  .mark { margin-bottom: 18px; }
+  .tile { position: relative; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px;
+    background: linear-gradient(180deg, #1A1E26, #0A0D12);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.08), 0 14px 30px -6px rgb(60 140 255 / 0.55), 0 0 0 6px rgb(255 255 255 / 0.02); }
+  .tile svg { width: 34px; height: 34px; fill: none; stroke: var(--ink); stroke-width: 1.5; overflow: visible; }
+  .tile .dot { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 5px var(--accent)); }
+  .tile::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -14px; height: 14px; border-radius: 50%; background: rgb(60 150 255 / 0.55); filter: blur(12px); z-index: -1; animation: pulse 4s var(--ease-io) infinite; }
+  @keyframes pulse { 50% { opacity: 0.45; transform: scaleX(0.85); } }
+
+  .tagline { display: inline-flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 500; color: var(--text); }
+  .tagline i { width: 6px; height: 6px; border-radius: 50%; background: #9FC4FF; box-shadow: 0 0 8px #9FC4FF; }
+
+  h1 { font-size: clamp(2.5rem, 6.4vw, 5.25rem); max-width: 16ch; padding-bottom: 0.06em;
+    background: linear-gradient(180deg, #FFFFFF 10%, rgb(213 230 229 / 0.62) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 :global(.w > span) { background: inherit; -webkit-background-clip: text; background-clip: text; }
+  h1 :global(em) { -webkit-text-fill-color: var(--accent); }
+  .sub { max-width: 38rem; font-size: 1.0625rem; line-height: 1.6; color: var(--soft); }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+  .btn-lg { height: 52px; padding: 0 24px; font-size: 1rem; }
+
+  .down { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: grid; place-items: center; width: 40px; height: 40px; color: var(--soft); animation: bob 2.4s var(--ease-io) infinite; }
+  .down:hover { color: var(--ink); }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
 
   @media (max-width: 560px) {
-    .hero { min-height: 0; padding-bottom: 72px; }
-    .mark { width: 72px; height: 72px; border-radius: 18px; }
+    .hero { padding-bottom: 96px; }
     .ctas { width: 100%; }
+    .tagline { text-wrap: balance; }
+    .tagline i { display: none; }
+    .tile { width: 60px; height: 60px; border-radius: 15px; }
   }
+  @media (prefers-reduced-motion: reduce) { .down, .tile::after { animation: none; } }
 </style>
 
 <script>
-  // Charge la scène 3D après l'affichage de la page.
-  const host = document.querySelector<HTMLElement>('[data-scene3d]');
-  const start = () => import('../scripts/hero3d').then((m) => host && m.mountHero3D(host)).catch(() => {});
-  if (host) ('requestIdleCallback' in window ? (window as any).requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 300));
+  // Fond : un champ de blocs en perspective, dont la hauteur ondule lentement.
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-blocks]');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+    const COLS = 34, ROWS = 22;
+    const seed = Array.from({ length: COLS * ROWS }, () => Math.random());
+
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    // Projection simple : x et z au sol, y vers le haut ; caméra au-dessus, inclinée vers le bas.
+    const project = (x: number, y: number, z: number) => {
+      const depth = z + 2, focal = Math.max(w, 900) * 0.75;
+      return [w / 2 + (x * focal) / depth, h * 0.3 + ((3 - y) * focal) / depth];
+    };
+
+    const quad = (pts: number[][], fill: string) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      const size = 0.92, gap = 0.08;
+      // Du fond vers l'avant pour que les blocs proches recouvrent les lointains.
+      for (let r = ROWS - 1; r >= 0; r--) {
+        const z = r * (size + gap) + 1.5;
+        const fade = Math.max(0, 1 - r / ROWS);
+        for (let c = 0; c < COLS; c++) {
+          const x = (c - COLS / 2) * (size + gap);
+          const s = seed[r * COLS + c];
+          const wave = Math.sin(c * 0.35 + t * 0.00035) * Math.cos(r * 0.3 + t * 0.00025);
+          const top = 0.15 + Math.max(0, wave) * 0.9 + s * 0.35;
+          const a = project(x, top, z), b = project(x + size, top, z);
+          const cc = project(x + size, top, z + size), d = project(x, top, z + size);
+          const fa = project(x, 0, z), fb = project(x + size, 0, z);
+          if (b[0] < -50 || a[0] > w + 50) continue;
+          const light = 14 + top * 14 + s * 6;
+          // Face avant (sombre), puis dessus (éclairé).
+          quad([a, b, fb, fa], `rgba(8,11,16,${0.95 * fade})`);
+          quad([d, cc, b, a], `rgba(${light},${light + 3},${light + 8},${fade})`);
+          // Arête supérieure : liseré clair
+          ctx.strokeStyle = `rgba(200,220,235,${0.06 * fade + top * 0.04})`;
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        }
+      }
+    };
+
+    const loop = (t: number) => { draw(t); if (visible) raf = requestAnimationFrame(loop); };
+    resize();
+    addEventListener('resize', () => { resize(); if (reduce) draw(0); });
+    if (reduce) draw(0);
+    else {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        cancelAnimationFrame(raf);
+        if (visible) raf = requestAnimationFrame(loop);
+      }).observe(canvas);
+    }
+  }
 </script>

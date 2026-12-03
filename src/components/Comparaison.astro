@@ -1,35 +1,29 @@
 ---
-import Title from './Title.astro';
+import Head from './Head.astro';
 import { brand, f } from '../lib/content';
+import { glyph } from '../lib/glyphs';
 const d = f('comparaison');
 const us: string[] = (d.us ?? []).filter(Boolean);
 const others: string[] = (d.others ?? []).filter(Boolean);
 ---
-{(us.length > 0 || others.length > 0) && (
+{us.length > 0 && (
   <section id="comparaison" class="section">
     <div class="container">
-      <header class="shead">
-        {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
-        {d.title && <h2 data-words><Title text={d.title} /></h2>}
-        {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
-      </header>
-      <div class="cmp">
+      <Head eyebrow={d.eyebrow} title={d.title} intro={d.intro} icon="scale" />
+      <div class="cols">
         <div class="col" data-reveal>
-          <p class="who us-h">
-            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="7.5" /><circle class="dot" cx="16" cy="3" r="2.4" /></svg>
-            {brand.name}
+          <p class="lab us-lab">
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><circle cx="16" cy="16" r="12" /><circle cx="16" cy="16" r="6" /><circle class="dot" cx="16" cy="4" r="2.6" /></svg>
+            {d.usLabel || brand.name}
           </p>
           <ul class="card list us">
-            {us.map((t) => <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{t}</li>)}
+            {us.map((t) => <li><Fragment set:html={glyph('check', 16)} />{t}</li>)}
           </ul>
         </div>
-        <div class="col" data-reveal style="--d:.12s">
-          <p class="who them-h">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
-            <em>{d.othersLabel}</em>
-          </p>
+        <div class="col" data-reveal style="--d:120ms">
+          <p class="lab"><Fragment set:html={glyph('layers', 16)} /><span class="serif">{d.othersLabel}</span></p>
           <ul class="card list them">
-            {others.map((t) => <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{t}</li>)}
+            {others.map((t) => <li><Fragment set:html={glyph('x', 16)} />{t}</li>)}
           </ul>
         </div>
       </div>
@@ -38,20 +32,18 @@ const others: string[] = (d.others ?? []).filter(Boolean);
 )}
 
 <style>
-  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1040px; margin: 0 auto; }
-  .who { display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; margin-bottom: 16px; color: var(--ink); }
-  .us-h { font-weight: 500; letter-spacing: -0.01em; }
-  .us-h svg { fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; }
-  .us-h .dot { fill: var(--accent); stroke: none; }
-  .them-h em { font-family: var(--font-serif); font-size: 1.5rem; color: rgb(228 233 242 / 0.85); }
-  .list { list-style: none; margin: 0; padding: 8px 24px; }
-  .list li { display: flex; align-items: center; gap: 14px; padding: 16px 0; font-size: 0.95rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .lab { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; margin-bottom: 14px; font-weight: 500; color: var(--ink); }
+  .lab svg { fill: none; stroke: currentColor; stroke-width: 1.6; overflow: visible; }
+  .lab .dot { fill: var(--accent); stroke: none; }
+  .lab .serif { font-size: 1.375rem; color: var(--soft); }
+  .list { list-style: none; margin: 0; padding: 8px 20px; }
+  .list li { display: flex; align-items: flex-start; gap: 14px; padding: 16px 4px; font-size: 0.9375rem; }
   .list li + li { border-top: 1px solid var(--border); }
-  .us { border-color: rgb(0 247 255 / 0.18); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 30px 80px -40px rgb(0 247 255 / 0.25); }
+  .list li :global(svg) { flex: none; margin-top: 3px; }
+  .us { background: radial-gradient(80% 60% at 50% 0%, rgb(0 247 255 / 0.06), transparent), var(--surface); box-shadow: inset 0 0 0 1px rgb(0 247 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.08); }
   .us li { color: var(--ink); }
-  .us svg { flex: none; color: var(--accent); }
-  .them { background: rgb(255 255 255 / 0.015); }
+  .us li :global(svg) { color: var(--accent); }
   .them li { color: var(--muted); }
-  .them svg { flex: none; opacity: 0.6; }
-  @media (max-width: 800px) { .cmp { grid-template-columns: 1fr; gap: 32px; } }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; gap: 32px; } }
 </style>

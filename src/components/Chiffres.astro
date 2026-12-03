@@ -6,10 +6,10 @@ const items = (d.items ?? []).filter((i: any) => i.value || i.label);
 {items.length > 0 && (
   <section id="chiffres" class="chiffres" aria-label={d.title || undefined}>
     <div class="container">
-      <ul class="row">
+      <ul class="row" style={`--n:${items.length}`}>
         {items.map((it: any, i: number) => (
-          <li data-reveal style={`--d:${i * 0.08}s`}>
-            <p class="v"><span data-count={/^\d+$/.test(it.value) ? it.value : undefined}>{it.value}</span>{it.unit && <span class="u">{it.unit}</span>}</p>
+          <li data-reveal style={`--d:${i * 90}ms`}>
+            <p class="v">{it.value}{it.unit && <span class="u">{it.unit}</span>}</p>
             {it.label && <p class="l">{it.label}</p>}
           </li>
         ))}
@@ -19,15 +19,15 @@ const items = (d.items ?? []).filter((i: any) => i.value || i.label);
 )}
 
 <style>
-  .chiffres { padding: 8px 0 clamp(56px, 6vw, 88px); }
-  .row { list-style: none; margin: 0; padding: 28px 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  li { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 8px 20px; }
+  .chiffres { position: relative; margin-top: -40px; padding: 0 0 clamp(64px, 7vw, 96px); }
+  .row { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  li { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 8px 24px; }
   li + li { border-left: 1px solid var(--border); }
-  .v { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
-  .u { margin-left: 4px; font-size: 0.5em; color: var(--accent); letter-spacing: 0; }
-  .l { font-size: 0.85rem; color: var(--muted); max-width: 18em; }
-  @media (max-width: 760px) {
-    .row { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-    li:nth-child(odd) { border-left: 0; }
+  .v { font-size: clamp(2.25rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .u { margin-left: 4px; font-size: 0.45em; font-weight: 500; letter-spacing: 0; color: var(--accent); }
+  .l { font-size: 0.875rem; color: var(--soft); max-width: 18em; }
+  @media (max-width: 700px) {
+    .row { grid-template-columns: 1fr; }
+    li + li { border-left: 0; border-top: 1px solid var(--border); padding-top: 20px; margin-top: 12px; }
   }
 </style>

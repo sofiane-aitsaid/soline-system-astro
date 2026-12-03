@@ -1,0 +1,11 @@
+---
+// En-tête de section centré : pastille (icône + libellé), titre animé mot par mot, sous-titre.
+import Title from './Title.astro';
+import { glyph } from '../lib/glyphs';
+const { eyebrow = '', title = '', intro = '', icon = 'box' } = Astro.props as { eyebrow?: string; title?: string; intro?: string; icon?: string };
+---
+<header class="shead">
+  {eyebrow && <p class="eyebrow" data-reveal><Fragment set:html={glyph(icon, 12)} />{eyebrow}</p>}
+  {title && <h2 data-words><Title text={title} /></h2>}
+  {intro && <p class="lead" data-reveal style="--d:200ms">{intro}</p>}
+</header>

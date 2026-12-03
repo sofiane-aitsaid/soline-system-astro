@@ -52,11 +52,13 @@ Dans `legal.json`, chaque page a des `sections` avec un `title` et des `items` (
 
 ## Design et animations
 
-- Thème sombre (fond nuit), accent cyan ; texte en Inter, mots mis en avant en Instrument Serif italique (polices auto-hébergées).
-- Défilement fluide avec [Lenis](https://lenis.darkroom.engineering) (`Layout.astro`).
-- Apparitions au défilement : attributs `data-reveal` (fondu + montée), `data-words` (titres mot par mot), `data-line` (filet qui se dessine), `data-count` (compteur). Le script est dans `Layout.astro`.
-- Barre de navigation transparente sur le hero, puis pleine ; elle se cache en descendant et revient en remontant (`Nav.astro`).
-- Cas d'usage : carrousel horizontal (glisser, flèches, clavier) dans `Cas.astro`.
+- Thème nuit (`#04070D`), accent cyan (`brand.accent`) ; texte en Inter, titres mis en avant en Instrument Serif italique cyan (polices auto-hébergées).
+- En-têtes de section centrés (`Head.astro`) : pastille avec icône, titre animé mot par mot, sous-titre. Icônes au trait dans `src/lib/glyphs.ts`.
+- Cartes à filet clair avec halo qui suit la souris ; maquettes d'interface animées dans les cartes Services et les onglets du Processus.
+- Hero : champ de blocs 3D en perspective dessiné sur `<canvas>`, qui ondule lentement (`Hero.astro`).
+- Processus en onglets « Étape » qui avancent seuls toutes les 6 s, pause au survol, navigation au clavier (`Methode.astro`).
+- Apparitions au défilement : `data-reveal` (fondu, montée, flou → net) et `data-words` (titres mot par mot). Script dans `Layout.astro`.
+- Photos des cas d'usage dans `public/img/` (Pexels, licence libre : usage commercial gratuit, sans attribution obligatoire), référencées dans `site.json` (`img` / `imgAlt`).
 - Tout est désactivé si le visiteur a demandé à réduire les animations (`prefers-reduced-motion`). Sans JavaScript, tout le contenu reste visible ; la FAQ et le menu mobile utilisent `<details>` natif.
 
 ## Structure
