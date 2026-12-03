@@ -1,48 +1,38 @@
 ---
 import Title from './Title.astro';
 import { f, calUrl } from '../lib/content';
+import { glyph } from '../lib/glyphs';
 const d = f('rdv');
-const email = f('footer').email;
+const foot = f('footer');
+const email = foot.email;
 ---
-<section id="rdv" class="rdv">
-  <div class="sky" aria-hidden="true"></div>
+<section id="rdv" class="section rdv">
   <div class="container inner">
-    {d.kicker && <p class="kicker" data-reveal><span></span><em>{d.kicker}</em><span></span></p>}
+    {d.kicker && <p class="kicker" data-reveal><span class="serif">{d.kicker}</span></p>}
     {d.title && <h2 data-words><Title text={d.title} /></h2>}
-    {d.text && <p class="lead" data-reveal style="--d:.3s">{d.text}</p>}
-    <div class="ctas" data-reveal style="--d:.4s">
-      {d.cta && <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener">{d.cta} <span class="arr">↗</span></a>}
-      {d.cta2 && email && <a class="btn btn-ghost" href={`mailto:${email}`}>{d.cta2}</a>}
+    {d.text && <p class="lead" data-reveal style="--d:300ms">{d.text}</p>}
+    <div class="ctas" data-reveal style="--d:400ms">
+      {d.cta && <a class="btn btn-primary btn-lg" href={calUrl} target="_blank" rel="noopener">{d.cta}<Fragment set:html={glyph('arrow', 16, 'class="arr"')} /></a>}
     </div>
-    {email && <a class="mail" href={`mailto:${email}`} data-reveal style="--d:.5s">{email}</a>}
+    <ul class="contact" data-reveal style="--d:500ms">
+      {email && <li><a href={`mailto:${email}`}><Fragment set:html={glyph('mail', 16)} />{email}</a></li>}
+      {foot.phone && <li><a href={`tel:${foot.phone.replace(/\s+/g, '')}`}><Fragment set:html={glyph('phone', 16)} />{foot.phone}</a></li>}
+    </ul>
   </div>
 </section>
 
 <style>
-  .rdv { position: relative; overflow: hidden; isolation: isolate; padding: clamp(96px, 12vw, 180px) 0; }
-  /* Ciel étoilé et halo */
-  .sky { position: absolute; inset: 0; z-index: -1; background:
-      radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.7), transparent),
-      radial-gradient(1px 1px at 28% 68%, rgb(255 255 255 / 0.5), transparent),
-      radial-gradient(1.5px 1.5px at 41% 30%, rgb(255 255 255 / 0.6), transparent),
-      radial-gradient(1px 1px at 63% 76%, rgb(255 255 255 / 0.5), transparent),
-      radial-gradient(1px 1px at 72% 18%, rgb(255 255 255 / 0.7), transparent),
-      radial-gradient(1.5px 1.5px at 86% 58%, rgb(255 255 255 / 0.5), transparent),
-      radial-gradient(1px 1px at 93% 26%, rgb(255 255 255 / 0.6), transparent),
-      radial-gradient(1px 1px at 6% 82%, rgb(255 255 255 / 0.5), transparent),
-      radial-gradient(45% 55% at 50% 100%, rgb(0 247 255 / 0.10), transparent 70%),
-      radial-gradient(60% 60% at 50% 50%, rgb(255 255 255 / 0.03), transparent 70%);
-    animation: twinkle 6s ease-in-out infinite alternate; }
-  @keyframes twinkle { to { opacity: 0.6; } }
-  .inner { display: grid; justify-items: center; text-align: center; gap: 22px; }
-  .kicker { display: flex; align-items: center; gap: 16px; color: var(--muted); }
-  .kicker em { font-family: var(--font-serif); font-size: 1.15rem; }
-  .kicker span { width: 56px; height: 1px; background: linear-gradient(90deg, transparent, rgb(216 231 242 / 0.35)); }
-  .kicker span:last-child { transform: scaleX(-1); }
-  h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); max-width: 18ch; }
-  .lead { color: var(--text); opacity: 0.8; }
-  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
-  .mail { margin-top: 12px; font-size: 0.95rem; color: var(--ink); text-decoration: none; opacity: 0.85; }
-  .mail:hover { color: var(--accent); }
-  @media (max-width: 560px) { .ctas { width: 100%; } }
+  .rdv { padding-bottom: clamp(96px, 11vw, 160px); }
+  .rdv::after { height: 100%; background: radial-gradient(45% 55% at 50% 55%, rgb(0 247 255 / 0.07), transparent 70%); }
+  .inner { display: grid; justify-items: center; text-align: center; gap: 20px; }
+  .kicker { display: flex; align-items: center; gap: 14px; font-size: 1.0625rem; color: var(--soft); }
+  .kicker .serif { color: var(--soft); }
+  .kicker::before, .kicker::after { content: ''; width: 48px; height: 1px; background: var(--border-strong); }
+  h2 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); max-width: 18ch; }
+  .ctas { margin-top: 12px; }
+  .btn-lg { height: 52px; padding: 0 26px; font-size: 1rem; }
+  .contact { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; }
+  .contact a { display: inline-flex; align-items: center; gap: 8px; color: var(--soft); text-decoration: none; transition: color 200ms var(--ease); }
+  .contact a:hover { color: var(--ink); }
+  .contact :global(svg) { color: var(--muted); }
 </style>

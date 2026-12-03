@@ -66,27 +66,5 @@
   "footerContact": "Contact",
   "footerInfo": "Informations",
   "footerNav": "Navigation",
-  "footerExpertises": "Expertises",
-  "mock": {
-    "search": "Processus à analyser…",
-    "searchBtn": "Analyser",
-    "priorities": [
-      "Impact élevé",
-      "Impact moyen",
-      "Impact élevé",
-      "À étudier"
-    ],
-    "arch": [
-      "CRM",
-      "Site",
-      "API",
-      "Base",
-      "Équipe"
-    ],
-    "codeFile": "deploy.ts",
-    "code1": "// Mise en production",
-    "code2": "// En ligne, sans interruption",
-    "trackTitle": "Suivi",
-    "statusLabel": "Statut"
-  }
+  "footerExpertises": "Expertises"
 }

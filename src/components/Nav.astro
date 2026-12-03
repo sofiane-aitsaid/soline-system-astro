@@ -1,35 +1,30 @@
 ---
 import { brand, f, ui, isVisible, calUrl } from '../lib/content';
+import { glyph } from '../lib/glyphs';
 const { base = '' } = Astro.props as { base?: string };
 const d = f('nav');
 const links = (d.links ?? [])
   .map((label: string, i: number) => ({ label, id: ui.navTargets[i] }))
   .filter((l: { id?: string }) => l.id && isVisible(l.id));
-const SPARK = '<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 3v3M17.5 4.5h3"/>';
 ---
 <header class="nav" data-nav>
-  <div class="container nav-inner">
+  <div class="nav-inner">
     <a class="logo" href={base || '#hero'} aria-label={`${brand.name} · ${ui.homeLabel}`}>
-      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="7.5" /><circle class="dot" cx="16" cy="3" r="2.4" /></svg>
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" /><circle cx="16" cy="16" r="6" /><circle class="dot" cx="16" cy="4" r="2.6" /></svg>
       <span>{brand.name}</span>
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
       {links.map((l: any) => <a class="nl" data-target={l.id} href={`${base}#${l.id}`}>{l.label}</a>)}
     </nav>
-    {d.cta && (
-      <a class="nav-cta" href={calUrl} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={SPARK} />
-        {d.cta}
-      </a>
-    )}
+    {d.cta && <a class="btn btn-primary btn-sm nav-cta" href={calUrl} target="_blank" rel="noopener"><Fragment set:html={glyph('sparkle', 16)} />{d.cta}</a>}
     <details class="nav-mobile">
       <summary aria-label={ui.menuLabel}><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
       <div class="overlay">
         <div class="container overlay-inner">
           <nav class="ov-links" aria-label="Navigation mobile">
-            {links.map((l: any, i: number) => <a href={`${base}#${l.id}`} style={`--i:${i}`}>{l.label}</a>)}
+            {links.map((l: any) => <a href={`${base}#${l.id}`}>{l.label}</a>)}
           </nav>
-          {d.cta && <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener">{d.cta} <span class="arr">↗</span></a>}
+          {d.cta && <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener">{d.cta}</a>}
         </div>
       </div>
     </details>
@@ -37,40 +32,37 @@ const SPARK = '<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5
 </header>
 
 <style>
-  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: transform 0.7s var(--ease), background-color 0.6s var(--ease), border-color 0.6s var(--ease); border-bottom: 1px solid transparent; }
-  .nav.scrolled { background: rgb(4 7 13 / 0.72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border-bottom-color: var(--border); }
-  .nav.hidden { transform: translateY(-100%); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--nav-h); max-width: 1320px; }
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgb(4 7 13 / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: background-color 300ms var(--ease); }
+  .nav.scrolled { background: rgb(4 7 13 / 0.85); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--nav-h); max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
 
-  .logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .logo-mark { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; }
-  .logo-mark .dot { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 4px var(--accent)); transform-origin: 16px 16px; transition: transform 1.2s var(--ease); }
-  .logo:hover .dot { transform: rotate(360deg); }
+  .logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .logo-mark { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; overflow: visible; }
+  .logo-mark .dot { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 4px var(--accent)); }
 
-  /* Barre de liens en pilule, centrée */
-  .nav-links { display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 12px; border: 1px solid var(--border); background: rgb(8 9 10 / 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
-  .nl { padding: 7px 14px; border-radius: 8px; font-size: 0.875rem; color: rgb(228 233 242 / 0.78); text-decoration: none; white-space: nowrap; transition: color 0.3s ease, background-color 0.3s ease; }
-  .nl:hover, .nl.is-active { color: var(--ink); background: rgb(255 255 255 / 0.06); }
-
-  .nav-cta { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: rgb(255 255 255 / 0.04); color: var(--accent); font-size: 0.875rem; font-weight: 500; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); transition: background-color 0.4s ease, border-color 0.4s ease; }
-  .nav-cta:hover { background: rgb(0 247 255 / 0.08); border-color: rgb(0 247 255 / 0.35); }
+  /* Liens regroupés dans une pilule */
+  .nav-links { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: rgb(10 14 21 / 0.7); box-shadow: inset 0 0 0 1px var(--border); }
+  .nl { padding: 7px 12px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; color: var(--soft); text-decoration: none; transition: color 200ms var(--ease), background-color 200ms var(--ease); }
+  .nl:hover { color: var(--ink); }
+  .nl.is-active { color: var(--ink); background: var(--raised); box-shadow: inset 0 0 0 1px var(--border); }
+  .nav-cta { flex: none; width: auto; }
+  .nav-cta::after { display: none; }
 
   .nav-mobile { display: none; }
-  .nav-mobile summary { list-style: none; cursor: pointer; position: relative; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 10px; background: rgb(255 255 255 / 0.03); color: var(--ink); }
+  .nav-mobile summary { list-style: none; cursor: pointer; position: relative; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 9px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--ink); }
   .nav-mobile summary::-webkit-details-marker { display: none; }
   .burger { position: relative; width: 16px; height: 8px; }
-  .burger i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.6s var(--ease), top 0.6s var(--ease); }
+  .burger i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 250ms var(--ease), top 250ms var(--ease); }
   .burger i:first-child { top: 0; } .burger i:last-child { top: 6.5px; }
   .nav-mobile[open] .burger i:first-child { top: 3.25px; transform: rotate(45deg); }
   .nav-mobile[open] .burger i:last-child { top: 3.25px; transform: rotate(-45deg); }
-  .overlay { position: fixed; inset: 0; z-index: 1; background: var(--bg); height: 100dvh; overflow-y: auto; animation: ov-in 0.5s var(--ease) both; }
-  @keyframes ov-in { from { opacity: 0; } to { opacity: 1; } }
+  .overlay { position: fixed; inset: 0; z-index: 1; background: var(--bg); height: 100dvh; overflow-y: auto; animation: ov-in 250ms var(--ease) both; }
+  @keyframes ov-in { from { opacity: 0; } }
   .overlay-inner { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 40px; padding-top: var(--nav-h); padding-bottom: 40px; }
   .ov-links { display: grid; }
-  .ov-links a { padding: 16px 0; border-bottom: 1px solid var(--border); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(1.6rem, 7vw, 2.2rem); color: var(--ink); text-decoration: none; animation: ov-link 0.8s var(--ease) both; animation-delay: calc(0.1s + var(--i) * 0.05s); }
-  @keyframes ov-link { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  .ov-links a { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); text-decoration: none; }
 
-  @media (max-width: 980px) {
+  @media (max-width: 900px) {
     .nav-links, .nav-cta { display: none; }
     .nav-mobile { display: block; }
   }
@@ -83,25 +75,14 @@ const SPARK = '<path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5
   const sections = links.map((l) => document.getElementById(l.dataset.target!)).filter((s): s is HTMLElement => !!s);
 
   // Menu mobile : bloque le défilement de la page et se ferme au clic sur un lien.
-  menu?.addEventListener('toggle', () => {
-    const lenis = (window as any).__lenis;
-    document.documentElement.style.overflow = menu.open ? 'hidden' : '';
-    if (lenis) menu.open ? lenis.stop() : lenis.start();
-  });
+  menu?.addEventListener('toggle', () => { document.documentElement.style.overflow = menu.open ? 'hidden' : ''; });
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
 
   if (nav) {
-    let lastY = window.scrollY;
     let ticking = false;
     const update = () => {
       ticking = false;
-      const y = window.scrollY;
-      nav.classList.toggle('scrolled', y > 40);
-      const goingDown = y > lastY + 4;
-      const goingUp = y < lastY - 4;
-      if (goingDown && y > window.innerHeight * 0.6 && !menu?.open) nav.classList.add('hidden');
-      else if (goingUp || y < 120) nav.classList.remove('hidden');
-      lastY = y;
+      nav.classList.toggle('scrolled', window.scrollY > 24);
       const mark = window.innerHeight * 0.4;
       let current: string | null = null;
       sections.forEach((s) => { if (s.getBoundingClientRect().top <= mark) current = s.id; });

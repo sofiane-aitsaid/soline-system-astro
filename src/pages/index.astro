@@ -14,13 +14,14 @@ import Audit from '../components/Audit.astro';
 import Faq from '../components/Faq.astro';
 import Rdv from '../components/Rdv.astro';
 import Comparaison from '../components/Comparaison.astro';
+import Metiers from '../components/Metiers.astro';
 import Footer from '../components/Footer.astro';
 import { brand, sections, f } from '../lib/content';
 
 // Un id de section = un composant. L'ordre et la visibilité viennent de site.json.
 const components: Record<string, any> = {
   hero: Hero, outils: Outils, services: Services, cas: Cas, engagements: Engagements,
-  chiffres: Chiffres, formules: Formules, methode: Methode, fondateur: Fondateur, audit: Audit, faq: Faq, rdv: Rdv, comparaison: Comparaison,
+  chiffres: Chiffres, formules: Formules, methode: Methode, fondateur: Fondateur, audit: Audit, faq: Faq, rdv: Rdv, comparaison: Comparaison, metiers: Metiers,
 };
 const visible = sections.filter((s) => s.visible);
 const body = visible.filter((s) => components[s.id]);

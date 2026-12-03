@@ -14,7 +14,7 @@ const links = [...nav, ...ui.legalLinks];
   <div class="container">
     <div class="top">
       <a class="name" href={base || '#hero'}>
-        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="13" /><circle cx="16" cy="16" r="7.5" /><circle class="dot" cx="16" cy="3" r="2.4" /></svg>
+        <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="12" /><circle cx="16" cy="16" r="6" /><circle class="dot" cx="16" cy="4" r="2.6" /></svg>
         {brand.name}
       </a>
       <ul class="links">{links.map((l: any) => <li><a class="fl" href={l.href}>{l.label}</a></li>)}</ul>
@@ -32,14 +32,14 @@ const links = [...nav, ...ui.legalLinks];
 </footer>
 
 <style>
-  .footer { position: relative; padding: 40px 0 32px; }
-  .footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--border) 15%, var(--border) 85%, transparent); }
+  .footer { position: relative; padding: 44px 0 36px; background: #03050A; }
+  .footer::before { content: ''; position: absolute; left: 50%; top: 0; width: min(1180px, 90%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgb(216 231 242 / 0.14) 30%, rgb(216 231 242 / 0.14) 70%, transparent); }
   .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
   .name { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-  .name svg { fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; }
+  .name svg { fill: none; stroke: currentColor; stroke-width: 1.6; overflow: visible; }
   .name .dot { fill: var(--accent); stroke: none; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-  .fl { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.3s ease; }
+  .fl { font-size: 0.875rem; color: var(--soft); text-decoration: none; transition: color 200ms var(--ease); }
   .fl:hover { color: var(--ink); }
-  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 0.85rem; color: var(--muted); }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 0.875rem; color: var(--muted); }
 </style>

@@ -1,46 +1,52 @@
 ---
+import Head from './Head.astro';
 import Txt from './Txt.astro';
-import Title from './Title.astro';
-import { brand, f, fill } from '../lib/content';
+import { f, fill } from '../lib/content';
+import { glyph } from '../lib/glyphs';
 const d = f('engagements');
 const items = (d.items ?? []).filter((i: any) => i.title || i.text);
-// Pictogrammes au trait, un par engagement.
-const ICONS = [
-  '<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3.2L7 19l1.4-6.2L4 9l5.8-.7z"/>',
-  '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/>',
-  '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-];
+const ICONS = ['wrench', 'key', 'shield'];
 ---
 <section id="engagements" class="section">
   <div class="container">
-    <header class="shead">
-      {d.eyebrow && <p class="eyebrow" data-reveal>{d.eyebrow}</p>}
-      {d.title && <h2 data-words><Title text={d.title} /></h2>}
-      {d.intro && <p class="lead" data-reveal style="--d:.2s">{d.intro}</p>}
-    </header>
-    <div class="cols" style={`--n:${items.length}`}>
+    <Head eyebrow={d.eyebrow} title={d.title} intro={d.intro} icon="heart" />
+    <ul class="grid">
       {items.map((it: any, i: number) => (
-        <article class="card eng" data-reveal data-tilt="4" style={`--d:${i * 0.1}s`}>
-          <div class="tile" aria-hidden="true">
-            <span class="brand">{brand.name}</span>
-            <span class="kw"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[i % ICONS.length]} />{fill(it.title)}</span>
+        <li class="card adv" data-reveal style={`--d:${i * 100}ms`}>
+          <div class="vis" aria-hidden="true">
+            <span class="ring r1"></span><span class="ring r2"></span>
+            <span class="ico big" set:html={glyph(ICONS[i % ICONS.length], 26)} />
           </div>
-          <h3><Txt text={fill(it.title)} /></h3>
+          <h3 class="c"><Txt text={fill(it.title)} /></h3>
           {fill(it.text) && <p><Txt text={fill(it.text)} /></p>}
-        </article>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
-  .cols { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 20px; }
-  .eng { display: grid; justify-items: center; align-content: start; text-align: center; gap: 12px; padding: 20px 20px 32px; }
-  .tile { width: min(100%, 240px); aspect-ratio: 1.75; display: grid; place-content: center; gap: 6px; margin-bottom: 14px; border-radius: 14px; background: linear-gradient(180deg, #1A1D22, #121418); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); transition: transform 0.8s var(--ease); }
-  .eng:hover .tile { transform: translateY(-4px); }
-  .brand { font-size: 1.1rem; letter-spacing: 0.02em; color: rgb(228 233 242 / 0.85); }
-  .kw { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; color: var(--accent); text-shadow: 0 0 18px rgb(0 247 255 / 0.4); }
-  h3 { color: var(--accent); }
-  .eng p { color: var(--muted); font-size: 0.95rem; max-width: 24em; }
-  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .adv { display: grid; align-content: start; gap: 10px; padding: 12px 12px 28px; }
+  .adv h3, .adv p { padding: 0 14px; }
+  .adv p { color: var(--soft); font-size: 0.9375rem; }
+  /* Visuel : panneau quadrillé, anneaux concentriques et tuile centrale */
+  .vis { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin-bottom: 14px; border-radius: 10px; overflow: hidden;
+    background:
+      radial-gradient(50% 60% at 50% 50%, rgb(0 247 255 / 0.08), transparent 70%),
+      linear-gradient(rgb(216 231 242 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgb(216 231 242 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+      #080B11;
+    box-shadow: inset 0 0 0 1px var(--border);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 1px solid rgb(216 231 242 / 0.08); transform: translate(-50%, -50%); }
+  .r1 { width: 120px; height: 120px; }
+  .r2 { width: 200px; height: 200px; border-style: dashed; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .big { width: 64px; height: 64px; border-radius: 16px; }
+  .big :global(svg) { width: 26px; height: 26px; }
+  .adv:hover .big { box-shadow: inset 0 0 0 1px rgb(0 247 255 / 0.35), 0 0 30px -4px var(--glow); color: var(--accent); }
+  .big { transition: box-shadow 400ms var(--ease), color 400ms var(--ease); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+  @media (prefers-reduced-motion: reduce) { .r2 { animation: none; } }
 </style>

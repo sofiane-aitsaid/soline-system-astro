@@ -1,8 +1,7 @@
 {
   "brand": {
-    "accent": "#00F7FF",
     "name": "Soline System",
-    "pop": "#7CF9FF"
+    "accent": "#00F7FF"
   },
   "globalNote": "",
   "sections": [
@@ -24,35 +23,39 @@
     {
       "f": {
         "eyebrow": "",
-        "t1": "Des systèmes digitaux pensés pour",
-        "hl": "votre entreprise",
+        "t1": "Vos logiciels reliés, vos tâches répétitives automatisées",
+        "hl": "",
         "t2": "",
-        "sub": "Nous concevons et déployons l'**infrastructure**, les **automatisations** et les **outils** qui font tourner votre activité, avec l'**IA** quand elle crée de la valeur.",
+        "sub": "Soline System conçoit l’infrastructure, les automatisations et les outils sur mesure des TPE et PME. Avec l’IA quand elle sert vraiment.",
         "cta1": "Réserver un appel",
         "cta2": "Découvrir nos services",
         "reassure": "",
         "steps": [],
         "flowTitle": "",
-        "badge": "Infrastructures, automatisation et IA sur mesure",
+        "badge": "De l’analyse à la mise en production : vos systèmes de A à Z",
         "visual": {
-          "title": "Workflow · Nouvelle commande",
+          "title": "Nouvelle commande n° 1042",
           "status": "Actif",
           "steps": [
             {
               "title": "Commande reçue",
-              "text": "Site e-commerce"
+              "text": "Site e-commerce",
+              "time": "14:02"
             },
             {
               "title": "Fiche client mise à jour",
-              "text": "CRM"
+              "text": "CRM",
+              "time": "14:02"
             },
             {
               "title": "Facture générée et envoyée",
-              "text": "Comptabilité"
+              "text": "Comptabilité",
+              "time": "14:03"
             },
             {
               "title": "Équipe notifiée",
-              "text": "Messagerie interne"
+              "text": "Messagerie interne",
+              "time": "14:03"
             }
           ],
           "chatQ": "Où en est la commande de Martin ?",
@@ -60,7 +63,9 @@
           "chatLabel": "Assistant IA",
           "kpiLabel": "Saisie manuelle",
           "kpiValue": "0"
-        }
+        },
+        "img": "/img/hero.webp",
+        "imgAlt": "Le gérant d’une boutique de vêtements travaille sur son ordinateur au comptoir"
       },
       "id": "hero",
       "note": "",
@@ -77,19 +82,14 @@
             "label": "pour un premier diagnostic, offert"
           },
           {
-            "value": "100",
-            "unit": "%",
-            "label": "sur mesure, aucun modèle générique"
-          },
-          {
             "value": "1",
             "unit": "",
-            "label": "interlocuteur unique, du cadrage au suivi"
+            "label": "interlocuteur, du cadrage au suivi"
           },
           {
             "value": "7",
             "unit": "j/7",
-            "label": "vos systèmes tournent, même le dimanche"
+            "label": "vos automatisations tournent, même le dimanche"
           }
         ],
         "badge": "Premier diagnostic offert",
@@ -102,7 +102,7 @@
     {
       "f": {
         "eyebrow": "Avantages",
-        "title": "Pourquoi travailler avec nous ?",
+        "title": "Une seule équipe, du cadrage au suivi",
         "items": [
           {
             "title": "Sur mesure",
@@ -117,7 +117,9 @@
             "text": "Fiabilité, sécurité et maintenance intégrées dès la conception, pas ajoutées après."
           }
         ],
-        "intro": "Des systèmes conçus, livrés et suivis par la même équipe."
+        "intro": "Nous concevons, livrons et suivons chaque système nous-mêmes.",
+        "img": "/img/engagements.webp",
+        "imgAlt": "Deux personnes préparent un projet sur un ordinateur portable dans un atelier"
       },
       "id": "engagements",
       "note": "",
@@ -126,28 +128,36 @@
     {
       "f": {
         "eyebrow": "Services",
-        "title": "Des systèmes *plus intelligents*, construits pour vous",
+        "title": "Ce que nous construisons",
         "intro": "Chaque projet part de votre fonctionnement réel. Nous construisons ce qui manque et connectons ce qui existe.",
         "cards": [
           {
             "title": "Infrastructure digitale",
             "text": "Architecture, bases de données, hébergement et intégrations. Des fondations solides, pensées pour évoluer avec vous.",
-            "items": "Architecture et hébergement\nBases de données\nIntégrations et API\nSécurité et sauvegardes"
+            "items": "Architecture et hébergement\nBases de données\nIntégrations et API\nSécurité et sauvegardes",
+            "img": "/img/service-infrastructure.webp",
+            "alt": "Rangées de connecteurs numérotés"
           },
           {
             "title": "Automatisation des processus",
             "text": "Saisie, relances, synchronisation entre logiciels, reporting : les tâches répétitives s'exécutent seules.",
-            "items": "Synchronisation entre logiciels\nRelances et notifications\nGénération de documents\nReporting automatique"
+            "items": "Synchronisation entre logiciels\nRelances et notifications\nGénération de documents\nReporting automatique",
+            "img": "/img/service-automatisation.webp",
+            "alt": "Commandes préparées à côté d’un ordinateur portable"
           },
           {
             "title": "Outils sur mesure",
             "text": "Interfaces internes, portails clients, tableaux de bord. Des outils dessinés autour de vos équipes.",
-            "items": "Portails clients\nOutils internes et back-offices\nTableaux de bord\nApplications web"
+            "items": "Portails clients\nOutils internes et back-offices\nTableaux de bord\nApplications web",
+            "img": "/img/service-outils.webp",
+            "alt": "Un chef consulte l’écran des commandes en cuisine"
           },
           {
             "title": "Intelligence artificielle appliquée",
             "text": "Des assistants et traitements IA intégrés à vos flux, avec un humain dans la boucle quand il le faut.",
-            "items": "Assistants conversationnels\nTri et extraction de documents\nRecherche dans vos données\nAgents IA supervisés"
+            "items": "Assistants conversationnels\nTri et extraction de documents\nRecherche dans vos données\nAgents IA supervisés",
+            "img": "/img/service-ia.webp",
+            "alt": "Documents et dossiers étalés sur un bureau"
           }
         ],
         "extra": "",
@@ -162,7 +172,7 @@
     {
       "f": {
         "eyebrow": "Processus",
-        "title": "Un processus simple, *de la vision à la production*",
+        "title": "De l’analyse à la mise en production",
         "steps": [
           {
             "title": "Diagnostic",
@@ -181,10 +191,12 @@
             "text": "Maintenance, évolutions et mesure des résultats dans la durée."
           }
         ],
-        "loopTitle": "Et on améliore en continu",
+        "loopTitle": "Et ensuite",
         "loopText": "Chaque système est mesuré, ajusté et enrichi. Vous gagnez du temps dès la première mise en ligne, puis à chaque itération.",
         "intro": "Quatre étapes claires, validées avec vous à chaque passage.",
-        "stepLabel": "Étape"
+        "stepLabel": "Étape",
+        "img": "/img/methode.webp",
+        "imgAlt": "Deux personnes prennent des notes autour d’une table en bois"
       },
       "id": "methode",
       "note": "",
@@ -192,7 +204,7 @@
     },
     {
       "f": {
-        "label": "*Des intégrations fluides*",
+        "label": "Nous relions les logiciels que vous utilisez déjà",
         "items": [
           "n8n",
           "Make",
@@ -208,7 +220,7 @@
           "Python"
         ],
         "eyebrow": "Intégrations",
-        "intro": "Nous connectons les logiciels que vous utilisez déjà.",
+        "intro": "",
         "quote": "Vos outils actuels restent en place : nous les relions pour former un seul flux de travail, cohérent et automatisé."
       },
       "id": "outils",
@@ -216,14 +228,62 @@
       "visible": true
     },
     {
+      "id": "metiers",
+      "visible": true,
+      "note": "Photos Pexels, licence libre",
+      "f": {
+        "eyebrow": "Exemples",
+        "title": "Les tâches qui prennent du temps, métier par métier",
+        "intro": "Des systèmes types que nous adaptons à votre activité et à vos outils.",
+        "disclaimer": "Exemples types, pas des références clients",
+        "items": [
+          {
+            "img": "/img/metier-ecommerce.webp",
+            "alt": "Mains qui emballent une commande dans un carton",
+            "trade": "E-commerce",
+            "title": "La commande sans ressaisie",
+            "text": "Commande reçue, fiche client mise à jour, facture envoyée et équipe prévenue."
+          },
+          {
+            "img": "/img/metier-artisan.webp",
+            "alt": "Ordinateur portable posé sur un établi au milieu des outils",
+            "trade": "Artisans et BTP",
+            "title": "La relance de devis",
+            "text": "Relance les devis sans réponse et vous prévient quand le client accepte."
+          },
+          {
+            "img": "/img/metier-commerce.webp",
+            "alt": "Commerçante qui travaille sur son ordinateur dans sa boutique",
+            "trade": "Commerces",
+            "title": "La demande d’avis",
+            "text": "Invite chaque client à laisser un avis et vous alerte en cas d’avis négatif."
+          },
+          {
+            "img": "/img/metier-restauration.webp",
+            "alt": "Écran de commandes dans la cuisine d’un restaurant",
+            "trade": "Restauration",
+            "title": "L’assistant interne",
+            "text": "Répond à votre équipe à partir de vos procédures et de vos tarifs."
+          },
+          {
+            "img": "/img/metier-cabinet.webp",
+            "alt": "Calculatrice et documents comptables sur un bureau",
+            "trade": "Cabinets",
+            "title": "Le tri de la boîte mail",
+            "text": "Classe les e-mails, prépare les réponses et signale l’urgent."
+          }
+        ]
+      }
+    },
+    {
       "id": "comparaison",
       "visible": true,
       "note": "",
       "f": {
         "eyebrow": "Notre différence",
-        "title": "Qu'est-ce qui nous différencie ?",
-        "intro": "Ce qui change quand votre système est conçu pour vous, et pas l'inverse.",
-        "othersLabel": "Autres",
+        "title": "Un système conçu pour vous, pas l’inverse",
+        "intro": "Ce qui change par rapport aux solutions génériques.",
+        "othersLabel": "Solutions génériques",
         "us": [
           "Un système conçu pour votre activité",
           "Vos outils existants connectés, pas remplacés",
@@ -237,13 +297,14 @@
           "Des outils fermés, difficiles à reprendre",
           "Plusieurs prestataires à coordonner",
           "Un projet livré, puis plus de suivi"
-        ]
+        ],
+        "usLabel": "Avec Soline System"
       }
     },
     {
       "f": {
         "eyebrow": "Formules",
-        "title": "Nos formules d'accompagnement",
+        "title": "Trois formules d’accompagnement",
         "intro": "Chaque projet fait l'objet d'un devis précis, établi après un premier échange.",
         "cta": "En parler",
         "recLabel": "Recommandée",
@@ -281,7 +342,7 @@
     {
       "f": {
         "eyebrow": "FAQ",
-        "title": "Vous avez des questions ?",
+        "title": "Questions fréquentes",
         "items": [
           {
             "q": "À quelles entreprises vous adressez-vous ?",
@@ -317,11 +378,13 @@
       "f": {
         "cal": "https://cal.com/soline-system-wr2d9a/30min",
         "cta": "Réserver un appel",
-        "text": "Réservez un premier échange de 30 minutes, offert.",
-        "title": "Un projet en tête ? *Construisons-le ensemble*",
+        "text": "Réservez un premier échange de 30 minutes, offert. Nous regardons ensemble vos outils et ce qui peut être relié ou automatisé.",
+        "title": "Parlons de ce qui vous prend du temps",
         "eyebrow": "",
         "cta2": "Nous écrire",
-        "kicker": "N'hésitez pas à nous contacter"
+        "kicker": "N’hésitez pas à nous contacter",
+        "img": "/img/contact.webp",
+        "imgAlt": "Une serveuse en tablier consulte son ordinateur au comptoir d’un café"
       },
       "id": "rdv",
       "note": "",
@@ -333,7 +396,7 @@
         "email": "soline.systems@gmail.com",
         "phone": "+33 6 52 14 47 89",
         "siret": "",
-        "tagline": "Infrastructures et systèmes digitaux sur mesure."
+        "tagline": "Infrastructures et systèmes digitaux sur mesure"
       },
       "id": "footer",
       "note": "",
